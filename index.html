@@ -87,7 +87,76 @@
       #siteHeader.scrolled {
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        background-color: rgba(226, 223, 208, 0.7);
+        background-color: rgba(226, 223, 208, 0.88);
+        border-bottom-color: rgba(0, 0, 0, 0.12);
+      }
+
+      .shelf-btn[aria-pressed="true"],
+      .sheet-shelf-btn[aria-pressed="true"],
+      .quick-shelf-btn[aria-pressed="true"] {
+        background-color: #000000;
+        color: #ffffff;
+        border-color: #000000;
+      }
+
+      .shelf-btn[aria-pressed="true"] .shelf-count,
+      .sheet-shelf-btn[aria-pressed="true"] .shelf-count,
+      .quick-shelf-btn[aria-pressed="true"] .shelf-count {
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .mobile-filter-sheet {
+        pointer-events: none;
+        visibility: hidden;
+        transition: visibility 260ms ease;
+      }
+
+      .mobile-filter-sheet.is-open {
+        pointer-events: auto;
+        visibility: visible;
+      }
+
+      .mobile-filter-sheet .sheet-backdrop {
+        opacity: 0;
+        transition: opacity 240ms ease;
+      }
+
+      .mobile-filter-sheet.is-open .sheet-backdrop {
+        opacity: 1;
+      }
+
+      .mobile-filter-sheet .sheet-panel {
+        transform: translateY(100%);
+        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .mobile-filter-sheet.is-open .sheet-panel {
+        transform: translateY(0);
+      }
+
+      .mobile-filter-sheet .sheet-panel.is-dragging {
+        transition: none;
+      }
+
+      .sheet-safe-bottom {
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .mobile-filter-sheet,
+        .mobile-filter-sheet .sheet-backdrop,
+        .mobile-filter-sheet .sheet-panel {
+          transition: none;
+        }
       }
     </style>
   </head>
@@ -103,759 +172,893 @@
       class="fixed rounded-full opacity-10 pointer-events-none animate-float-random w-[80px] h-[80px] bg-white top-[50%] right-[5%] [animation-delay:10s]"
     ></div>
 
+    <!-- Unified Sticky Top Bar -->
     <header
       id="siteHeader"
-      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+      class="sticky top-0 z-50 border-b border-black/10 bg-[#e2dfd0]/85 backdrop-blur-md transition-all duration-300"
     >
-      <div class="max-w-[1200px] mx-auto p-4 flex justify-center">
-        <input
-          type="text"
-          id="searchInput"
-          placeholder="Search by title or author..."
-          class="px-4 py-2 rounded-full border border-black/20 bg-white/80 text-black placeholder-black/40 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 w-[280px] md:w-[400px]"
-        />
+      <div
+        class="max-w-[1200px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3"
+      >
+        <a
+          href="./"
+          class="flex items-center gap-2.5 no-underline text-inherit shrink-0"
+        >
+          <img
+            class="rounded-md p-0.5 bg-white w-7 h-7 object-contain shadow-xs"
+            src="./tibc_logo.png"
+            alt="The Iroko Circle Logo"
+          />
+          <span class="text-base font-bold tracking-tight text-black">
+            The Iroko Circle
+          </span>
+        </a>
+
+        <button
+          type="button"
+          id="mobileFilterTrigger"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobileFilterSheet"
+          class="md:hidden shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-black/20 bg-white/85 text-black text-sm font-bold transition-colors cursor-pointer active:scale-[0.98]"
+        >
+          <svg
+            class="w-4 h-4 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M7 12h10M10 18h4"
+            />
+          </svg>
+          <span>Filter</span>
+          <span
+            id="mobileFilterBadge"
+            class="hidden items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-white text-black text-[10px] font-black leading-none"
+          >
+            1
+          </span>
+        </button>
       </div>
     </header>
 
-    <main class="max-w-[1200px] mx-auto p-4 pt-20">
-      <div class="flex flex-col items-center mb-2">
-        <div class="flex items-center gap-2">
-          <img
-            class="rounded-sm p-0.5 bg-white w-[24px]"
-            src="./tibc_logo.png"
-            alt="Iroko Logo"
-          />
-          <h2 class="text-black/60 text-lg font-semibold">The Iroko Circle</h2>
-        </div>
-        <h1 id="bookReviewsTitle" class="text-2xl text-black font-bold mt-1">
-          Book Reviews
-        </h1>
-      </div>
+    <main class="max-w-[1200px] mx-auto px-4 sm:px-6 py-5 md:py-8">
+      <!-- Page Title, Count & Search -->
       <div
-        class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 py-8 animate-fade-in"
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 mb-4 md:pb-4 md:mb-7 border-b border-black/10"
       >
-        <!-- A Long Way from Douala & The Naming (Double Feature) -->
-        <a
-          href="./douala-x-the-naming/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative bg-gradient-to-br from-[#c2410c] via-[#7c2d12] to-[#1d4ed8]"
-        >
-          <div
-            class="absolute inset-0 z-0 grid grid-cols-2 w-full h-full overflow-hidden"
+        <div class="flex items-baseline justify-between sm:justify-start gap-3">
+          <h1
+            id="bookReviewsTitle"
+            class="text-2xl sm:text-3xl text-black font-black tracking-tight"
           >
-            <div
-              class="relative w-full h-full overflow-hidden bg-gradient-to-br from-[#c2410c] to-[#7c2d12]"
+            Book Reviews
+          </h1>
+          <button
+            type="button"
+            id="mobileResetLink"
+            class="hidden md:hidden text-xs font-bold text-black underline underline-offset-2 cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <p
+            id="bookCount"
+            class="text-sm font-semibold text-black/60 shrink-0 whitespace-nowrap"
+          >
+            16 books
+          </p>
+          <div class="relative flex-1 min-w-0 sm:w-[270px] md:w-[320px]">
+            <svg
+              class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-black/45"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
             >
-              <img
-                src="./douala-x-the-naming/douala.jpg"
-                alt="A Long Way from Douala Cover"
-                onerror="this.style.display='none'"
-                class="w-full h-full object-cover object-top transition-transform duration-500 ease-in-out group-hover:scale-105"
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"
               />
-            </div>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              aria-label="Search books by title or author"
+              placeholder="Search by title or author..."
+              class="w-full pl-10 pr-10 py-2 rounded-full border border-black/20 bg-white/85 text-black placeholder-black/45 text-sm focus:outline-none focus:ring-2 focus:ring-black/20"
+            />
+            <button
+              type="button"
+              id="clearSearch"
+              aria-label="Clear search"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 items-center justify-center rounded-full text-sm font-bold text-black/50 hover:text-black hover:bg-black/5 cursor-pointer"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Quick-Filter Rail -->
+      <div
+        id="mobileQuickBar"
+        class="md:hidden relative mb-5"
+        aria-label="Quick shelf filters"
+      >
+        <div
+          id="mobileQuickShelves"
+          class="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-4 sm:-mx-6 px-4 sm:px-6 py-0.5 pr-10 sm:pr-12"
+        ></div>
+        <div
+          class="pointer-events-none absolute top-0 right-0 bottom-0 w-10 -mr-4 sm:-mr-6 bg-gradient-to-l from-[#e2dfd0] via-[#e2dfd0]/80 to-transparent"
+          aria-hidden="true"
+        ></div>
+      </div>
+
+      <!-- Sidebar Shelves + Cover Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-[230px_1fr] gap-8 items-start">
+        <!-- Left Genre & Country Sidebar (Desktop) -->
+        <aside
+          aria-label="Filter books by shelf or country"
+          class="hidden md:block md:sticky md:top-20 space-y-6"
+        >
+          <div>
+            <p
+              class="text-[11px] font-bold uppercase tracking-wider text-black/50 px-3 mb-2"
+            >
+              Library
+            </p>
             <div
-              class="relative w-full h-full overflow-hidden bg-gradient-to-br from-[#2563eb] to-[#1e3a8a] border-l border-white/25"
-            >
-              <img
-                src="./douala-x-the-naming/ohaeto-the-naming.jpg"
-                alt="The Naming Cover"
-                onerror="this.style.display='none'"
-                class="w-full h-full object-cover object-top transition-transform duration-500 ease-in-out group-hover:scale-105"
-              />
-            </div>
+              id="genreShelves"
+              class="flex flex-col gap-1"
+            ></div>
           </div>
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/95 via-black/45 to-black/20"
-          ></div>
-          <div
-            class="absolute top-4 left-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/15 backdrop-blur-xl rounded-full px-3 py-1 text-white/90 text-xs font-semibold"
-              >Double Feature</span
+
+          <div>
+            <p
+              class="text-[11px] font-bold uppercase tracking-wider text-black/50 px-3 mb-2"
             >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/80 text-xs"
-              >Cameroon &amp; Nigeria</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/80 text-xs"
-              >Fiction &amp; Poetry</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              A Long Way from Douala &amp; The Naming
-            </h2>
-            <p class="text-white/80 text-sm md:text-base">
-              Max Lobe &amp; Chinua Ezenwa-Ohaeto
+              Countries
             </p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Books</span
-            >
+            <div
+              id="countryShelves"
+              class="flex flex-col gap-1"
+            ></div>
           </div>
-        </a>
+        </aside>
 
-        <!-- Brotherhood -->
-        <a
-          href="./brotherhood/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./brotherhood/book_photo.jpg"
-            alt="Brotherhood Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
+        <!-- Cover-First Book Grid -->
+        <section aria-label="Book reviews catalog">
           <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
+            id="bookGrid"
+            class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-8 animate-fade-in"
           >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Fiction</span
+            <!-- A Long Way from Douala & The Naming (Double Feature) -->
+            <a
+              href="./douala-x-the-naming/"
+              data-tags="Double Feature|Cameroon & Nigeria|Fiction & Poetry"
+              class="book-card group flex flex-col no-underline text-inherit"
             >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Senegal</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Political</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              Brotherhood
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">Mohamed Mbougar Sarr</p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1 bg-gradient-to-br from-[#c2410c] via-[#7c2d12] to-[#1d4ed8]"
+              >
+                <div class="grid grid-cols-2 w-full h-full">
+                  <div
+                    class="w-full h-full overflow-hidden bg-gradient-to-br from-[#c2410c] to-[#7c2d12]"
+                  >
+                    <img
+                      src="./douala-x-the-naming/douala.jpg"
+                      alt="A Long Way from Douala Cover"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover object-top transition-transform duration-500 ease-in-out group-hover:scale-105"
+                    />
+                  </div>
+                  <div
+                    class="w-full h-full overflow-hidden bg-gradient-to-br from-[#2563eb] to-[#1e3a8a] border-l border-white/25"
+                  >
+                    <img
+                      src="./douala-x-the-naming/ohaeto-the-naming.jpg"
+                      alt="The Naming Cover"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover object-top transition-transform duration-500 ease-in-out group-hover:scale-105"
+                    />
+                  </div>
+                </div>
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                A Long Way from Douala &amp; The Naming
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">
+                Max Lobe &amp; Chinua Ezenwa-Ohaeto
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Double Feature</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Cameroon &amp; Nigeria</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Fiction &amp; Poetry</span
+                >
+              </div>
+            </a>
 
-        <!-- This September Sun -->
-        <a
-          href="./this-september-sun/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./this-september-sun/book_photo.jpg"
-            alt="This September Sun Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Fiction</span
+            <!-- Brotherhood -->
+            <a
+              href="./brotherhood/"
+              data-tags="Fiction|Senegal|Political"
+              class="book-card group flex flex-col no-underline text-inherit"
             >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Zimbabwe</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Coming of Age</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              This September Sun
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">Bryony Rheam</p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./brotherhood/book_photo.jpg"
+                  alt="Brotherhood Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                Brotherhood
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Mohamed Mbougar Sarr</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Fiction</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Senegal</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Political</span
+                >
+              </div>
+            </a>
 
-        <!-- A Kind of Madness -->
-        <a
-          href="./kind-of-madness/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./kind-of-madness/book_photo.jpg"
-            alt="A Kind of Madness Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Fiction</span
+            <!-- This September Sun -->
+            <a
+              href="./this-september-sun/"
+              data-tags="Fiction|Zimbabwe|Coming of Age"
+              class="book-card group flex flex-col no-underline text-inherit"
             >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Nigeria</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Short Stories</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              A Kind of Madness
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">Uche Okonkwo</p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./this-september-sun/book_photo.jpg"
+                  alt="This September Sun Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                This September Sun
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Bryony Rheam</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Fiction</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Zimbabwe</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Coming of Age</span
+                >
+              </div>
+            </a>
 
-        <!-- Bitter Honey -->
-        <a
-          href="./bitter-honey/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./bitter-honey/book_photo.jpg"
-            alt="Bitter Honey Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Fiction</span
+            <!-- A Kind of Madness -->
+            <a
+              href="./kind-of-madness/"
+              data-tags="Fiction|Nigeria|Short Stories"
+              class="book-card group flex flex-col no-underline text-inherit"
             >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Gambia</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Sweden</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              Bitter Honey
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">Lolá Ákínmádé</p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./kind-of-madness/book_photo.jpg"
+                  alt="A Kind of Madness Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                A Kind of Madness
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Uche Okonkwo</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Fiction</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Nigeria</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Short Stories</span
+                >
+              </div>
+            </a>
 
-        <a
-          href="./murder-at-cape-three-points/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./murder-at-cape-three-points/book_photo.jpg"
-            alt="Murder at Cape Three Points Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Crime</span
+            <!-- Bitter Honey -->
+            <a
+              href="./bitter-honey/"
+              data-tags="Fiction|Gambia|Sweden"
+              class="book-card group flex flex-col no-underline text-inherit"
             >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Ghana</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Mystery</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              Murder at Cape Three Points
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">Kwei Quartey</p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./bitter-honey/book_photo.jpg"
+                  alt="Bitter Honey Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                Bitter Honey
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Lolá Ákínmádé</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Fiction</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Gambia</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Sweden</span
+                >
+              </div>
+            </a>
 
-        <!-- My Life as a Chameleon -->
-        <a
-          href="./my-life-as-a-chameleon/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./my-life-as-a-chameleon/book_photo.jpg"
-            alt="My Life as a Chameleon Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Memoir</span
+            <!-- Murder at Cape Three Points -->
+            <a
+              href="./murder-at-cape-three-points/"
+              data-tags="Crime|Ghana|Mystery"
+              class="book-card group flex flex-col no-underline text-inherit"
             >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Identity</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Coming of Age</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              My Life as a Chameleon
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">Diana Anyakwo</p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./murder-at-cape-three-points/book_photo.jpg"
+                  alt="Murder at Cape Three Points Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                Murder at Cape Three Points
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Kwei Quartey</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Crime</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Ghana</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Mystery</span
+                >
+              </div>
+            </a>
 
-        <!-- Book 9: Abyssinian Chronicles -->
-        <a
-          href="./abyssinian-chronicles/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./abyssinian-chronicles/book_photo.jpg"
-            alt="Abyssinian Chronicles Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Historical Fiction</span
+            <!-- My Life as a Chameleon -->
+            <a
+              href="./my-life-as-a-chameleon/"
+              data-tags="Memoir|Identity|Coming of Age"
+              class="book-card group flex flex-col no-underline text-inherit"
             >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Uganda</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              Abyssinian Chronicles
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">Moses Isegawa</p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./my-life-as-a-chameleon/book_photo.jpg"
+                  alt="My Life as a Chameleon Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                My Life as a Chameleon
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Diana Anyakwo</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Memoir</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Identity</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Coming of Age</span
+                >
+              </div>
+            </a>
 
-        <!-- Book 8: Hafsatu Bebi -->
-        <a
-          href="./hafsatu-bebi/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./hafsatu-bebi/book_photo.jpg"
-            alt="Hafsatu Bebi Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Romance</span
+            <!-- Abyssinian Chronicles -->
+            <a
+              href="./abyssinian-chronicles/"
+              data-tags="Historical Fiction|Uganda"
+              class="book-card group flex flex-col no-underline text-inherit"
             >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Nigeria</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              Hafsatu Bebi
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">Fatima Bala</p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./abyssinian-chronicles/book_photo.jpg"
+                  alt="Abyssinian Chronicles Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                Abyssinian Chronicles
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Moses Isegawa</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Historical Fiction</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Uganda</span
+                >
+              </div>
+            </a>
 
-        <!-- Book 7: David Mogo, God Hunter -->
-        <a
-          href="./david-mogo-god-hunter/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./david-mogo-god-hunter/book_photo.jpg"
-            alt="David Mogo, God Hunter Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Fantasy</span
+            <!-- Hafsatu Bebi -->
+            <a
+              href="./hafsatu-bebi/"
+              data-tags="Romance|Nigeria"
+              class="book-card group flex flex-col no-underline text-inherit"
             >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Urban Fantasy</span
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./hafsatu-bebi/book_photo.jpg"
+                  alt="Hafsatu Bebi Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                Hafsatu Bebi
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Fatima Bala</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Romance</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Nigeria</span
+                >
+              </div>
+            </a>
+
+            <!-- David Mogo, God Hunter -->
+            <a
+              href="./david-mogo-god-hunter/"
+              data-tags="Fantasy|Urban Fantasy"
+              class="book-card group flex flex-col no-underline text-inherit"
             >
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./david-mogo-god-hunter/book_photo.jpg"
+                  alt="David Mogo, God Hunter Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                David Mogo, God Hunter
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Suyi Davies Okungbowa</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Fantasy</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Urban Fantasy</span
+                >
+              </div>
+            </a>
+
+            <!-- The River and The Source -->
+            <a
+              href="./the-river-and-the-source/"
+              data-tags="Family Saga|Kenya"
+              class="book-card group flex flex-col no-underline text-inherit"
+            >
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./the-river-and-the-source/book_photo.jpg"
+                  alt="The River and The Source Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                The River and The Source
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Margaret A Ogola</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Family Saga</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Kenya</span
+                >
+              </div>
+            </a>
+
+            <!-- Kill Me Quick -->
+            <a
+              href="./kill-me-quick/"
+              data-tags="Thriller|Crime"
+              class="book-card group flex flex-col no-underline text-inherit"
+            >
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./kill-me-quick/book_photo.jpg"
+                  alt="Kill Me Quick Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                Kill Me Quick
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Meja Mwangi</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Thriller</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Crime</span
+                >
+              </div>
+            </a>
+
+            <!-- The Smart Money Woman -->
+            <a
+              href="./smart-money-woman/"
+              data-tags="Personal Finance|Fiction"
+              class="book-card group flex flex-col no-underline text-inherit"
+            >
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./smart-money-woman/book_photo.jpg"
+                  alt="The Smart Money Woman Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                The Smart Money Woman
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Arese Ugwu</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Personal Finance</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Fiction</span
+                >
+              </div>
+            </a>
+
+            <!-- Tiny Things Are Heavier -->
+            <a
+              href="./tiny-things-are-heavier/"
+              data-tags="Fiction|Nigeria"
+              class="book-card group flex flex-col no-underline text-inherit"
+            >
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./tiny-things-are-heavier/book_photo.jpg"
+                  alt="Tiny Things Are Heavier Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                Tiny Things Are Heavier
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">
+                Esther Ifesinachi Okonkwo
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Fiction</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Nigeria</span
+                >
+              </div>
+            </a>
+
+            <!-- Sugar Daddy Chronicles -->
+            <a
+              href="./sugar-daddy-chronicles/"
+              data-tags="Romance|Contemporary"
+              class="book-card group flex flex-col no-underline text-inherit"
+            >
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./sugar-daddy-chronicles/book_photo.jpg"
+                  alt="Sugar Daddy Chronicles Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                Sugar Daddy Chronicles: Lewa
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Tomilola Coco Adeyemo</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Romance</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Contemporary</span
+                >
+              </div>
+            </a>
+
+            <!-- Sweet Medicine -->
+            <a
+              href="./sweet-medicine/"
+              data-tags="Historical Fiction|Zimbabwe"
+              class="book-card group flex flex-col no-underline text-inherit"
+            >
+              <div
+                class="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.16)] mb-3 transition-transform duration-300 ease-in-out group-hover:-translate-y-1"
+              >
+                <img
+                  src="./sweet-medicine/book_photo.jpg"
+                  alt="Sweet Medicine Cover"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                />
+              </div>
+              <h2
+                class="text-base font-bold text-black leading-snug group-hover:underline"
+              >
+                Sweet Medicine
+              </h2>
+              <p class="text-sm text-black/65 mt-0.5">Panashe Chigumadzi</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Historical Fiction</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-black/8 text-black/75 text-[11px] font-semibold"
+                  >Zimbabwe</span
+                >
+              </div>
+            </a>
           </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              David Mogo, God Hunter
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">
-              Suyi Davies Okungbowa
+
+          <!-- Empty Search / Filter State -->
+          <div
+            id="emptyState"
+            class="hidden py-16 px-6 text-center bg-white/60 rounded-2xl border border-black/10"
+          >
+            <p class="text-base font-bold text-black mb-1">
+              No books match your filter
             </p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
-
-        <!-- Book 6: The River and The Source -->
-        <a
-          href="./the-river-and-the-source/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./the-river-and-the-source/book_photo.jpg"
-            alt="The River and The Source Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Family Saga</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Kenya</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              The River and The Source
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">Margaret A Ogola</p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
-
-        <!-- Book 5: Kill Me Quick -->
-        <a
-          href="./kill-me-quick/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./kill-me-quick/book_photo.jpg"
-            alt="Kill Me Quick Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Thriller</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Crime</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              Kill Me Quick
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">Meja Mwangi</p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
-
-        <!-- Book 4: The Smart Money Woman -->
-        <a
-          href="./smart-money-woman/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./smart-money-woman/book_photo.jpg"
-            alt="The Smart Money Woman Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Personal Finance</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Fiction</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              The Smart Money Woman
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">Arese Ugwu</p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
-
-        <!-- Book 3: Tiny Things Are Heavier -->
-        <a
-          href="./tiny-things-are-heavier/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./tiny-things-are-heavier/book_photo.jpg"
-            alt="Tiny Things Are Heavier Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Fiction</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Nigeria</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              Tiny Things Are Heavier
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">
-              Esther Ifesinachi Okonkwo
+            <p class="text-sm text-black/60 mb-4">
+              Try a different title, author, or shelf.
             </p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
+            <button
+              type="button"
+              id="resetBtn"
+              class="px-4 py-2 rounded-full bg-black text-white text-xs font-bold cursor-pointer hover:bg-black/85 transition-colors"
             >
+              Show all books
+            </button>
           </div>
-        </a>
-
-        <!-- Book 2: Sugar Daddy Chronicles -->
-        <a
-          href="./sugar-daddy-chronicles/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./sugar-daddy-chronicles/book_photo.jpg"
-            alt="Sugar Daddy Chronicles Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Romance</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Contemporary</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              Sugar Daddy Chronicles: Lewa
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">
-              Tomilola Coco Adeyemo
-            </p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
-
-        <!-- Book 1: Sweet Medicine -->
-        <a
-          href="./sweet-medicine/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./sweet-medicine/book_photo.jpg"
-            alt="Sweet Medicine Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Historical Fiction</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Zimbabwe</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              Sweet Medicine
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">Panashe Chigumadzi</p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
-
-        <!-- Brotherhood -->
-        <a
-          href="./brotherhood/"
-          class="group rounded-[36px] overflow-hidden no-underline text-inherit flex flex-col h-[500px] max-[375px]:h-[420px] transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.25)] relative"
-        >
-          <img
-            src="./brotherhood/book_photo.jpg"
-            alt="Brotherhood Cover"
-            class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-          ></div>
-          <div
-            class="absolute top-4 right-4 z-20 flex flex-wrap gap-2 justify-end"
-          >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Fiction</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Senegal</span
-            >
-            <span
-              class="bg-white/10 backdrop-blur-xl rounded-full px-3 py-1 text-white/70 text-xs"
-              >Political</span
-            >
-          </div>
-          <div class="mt-auto relative z-20 p-6 pt-10 flex flex-col gap-3">
-            <h2
-              class="text-white text-2xl md:text-3xl font-bold leading-tight font-serif"
-            >
-              Brotherhood
-            </h2>
-            <p class="text-white/75 text-sm md:text-base">Mohamed Mbougar Sarr</p>
-            <span
-              class="w-full h-14 flex items-center justify-center bg-white text-black font-bold rounded-full text-sm transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:bg-gray-100"
-              >Review Book</span
-            >
-          </div>
-        </a>
+        </section>
       </div>
     </main>
+
+    <!-- Mobile Filter Bottom Sheet -->
+    <div
+      id="mobileFilterSheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="filterSheetTitle"
+      aria-hidden="true"
+      class="mobile-filter-sheet fixed inset-0 z-[60] md:hidden flex items-end"
+    >
+      <div
+        id="mobileFilterBackdrop"
+        class="sheet-backdrop fixed inset-0 bg-black/45 backdrop-blur-[2px]"
+      ></div>
+
+      <div
+        id="mobileFilterPanel"
+        class="sheet-panel relative z-10 w-full max-h-[85dvh] rounded-t-3xl bg-[#f3f1e7] border-t border-black/10 shadow-[0_-20px_50px_rgba(0,0,0,0.25)] flex flex-col"
+      >
+        <div
+          id="mobileFilterDragArea"
+          class="pt-2.5 pb-3.5 px-5 border-b border-black/10 shrink-0 select-none"
+        >
+          <div
+            class="w-10 h-1 rounded-full bg-black/20 mx-auto mb-3"
+            aria-hidden="true"
+          ></div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h2
+                id="filterSheetTitle"
+                class="text-lg font-black text-black tracking-tight leading-tight"
+              >
+                Filter Books
+              </h2>
+              <p
+                id="sheetActiveSummary"
+                class="text-xs font-semibold text-black/55 mt-0.5 truncate"
+              >
+                Showing all books
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                id="sheetResetBtn"
+                class="hidden px-3 py-1.5 rounded-full text-xs font-bold text-black/75 hover:text-black bg-black/8 hover:bg-black/12 transition-colors cursor-pointer"
+              >
+                Reset
+              </button>
+              <button
+                type="button"
+                id="closeFilterSheet"
+                aria-label="Close filters"
+                class="w-9 h-9 inline-flex items-center justify-center rounded-full bg-black/8 hover:bg-black/15 text-black text-lg font-bold leading-none transition-colors cursor-pointer"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="mobileFilterBody"
+          class="overflow-y-auto overscroll-contain px-5 py-4 space-y-6"
+        >
+          <section aria-labelledby="sheetLibraryHeading">
+            <p
+              id="sheetLibraryHeading"
+              class="text-[11px] font-bold uppercase tracking-wider text-black/50 mb-2.5"
+            >
+              Library
+            </p>
+            <div id="sheetGenreShelves" class="grid grid-cols-2 gap-2"></div>
+          </section>
+
+          <section
+            id="sheetCountriesSection"
+            aria-labelledby="sheetCountriesHeading"
+          >
+            <p
+              id="sheetCountriesHeading"
+              class="text-[11px] font-bold uppercase tracking-wider text-black/50 mb-2.5"
+            >
+              Countries
+            </p>
+            <div id="sheetCountryShelves" class="grid grid-cols-2 gap-2"></div>
+          </section>
+        </div>
+
+        <div
+          class="px-5 pt-3 sheet-safe-bottom border-t border-black/10 bg-[#f3f1e7] shrink-0"
+        >
+          <button
+            type="button"
+            id="sheetApplyBtn"
+            class="w-full py-3 px-4 rounded-full bg-black text-white text-sm font-bold tracking-tight hover:bg-black/85 active:scale-[0.99] transition cursor-pointer"
+          >
+            Show 16 books
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer
+      class="bg-black/20 backdrop-blur-md p-8 mt-16 text-center max-[768px]:mt-8"
+    >
+      <div
+        class="inline-flex items-center justify-center w-10 h-10 bg-white rounded-lg font-bold text-[#667eea] mb-4"
+      >
+        <img src="./tibc_logo.png" alt="Logo" class="w-8 h-8 object-contain" />
+      </div>
+      <p class="text-white/90 text-sm">
+        © 2026 The Iroko Circle. All rights reserved.
+      </p>
+    </footer>
 
     <script>
       window.addEventListener("scroll", () => {
@@ -867,7 +1070,8 @@
     <script>
       function animateBookReviewsTitle() {
         const el = document.getElementById("bookReviewsTitle");
-        const text = el.textContent;
+        if (!el || typeof gsap === "undefined") return;
+        const text = el.textContent.trim();
         el.textContent = "";
         el.style.display = "inline-block";
         el.style.whiteSpace = "nowrap";
@@ -892,32 +1096,445 @@
       animateBookReviewsTitle();
     </script>
     <script>
-      document
-        .getElementById("searchInput")
-        .addEventListener("input", function () {
-          const q = this.value.toLowerCase().trim();
-          document.querySelectorAll(".grid > a").forEach((card) => {
-            const title =
-              card.querySelector("h2")?.textContent.toLowerCase() || "";
-            const author =
-              card.querySelector("p")?.textContent.toLowerCase() || "";
-            card.style.display =
-              !q || title.includes(q) || author.includes(q) ? "" : "none";
-          });
-        });
-    </script>
+      (function () {
+        const cards = Array.from(document.querySelectorAll("#bookGrid > .book-card"));
+        const searchInput = document.getElementById("searchInput");
+        const clearSearch = document.getElementById("clearSearch");
+        const bookCount = document.getElementById("bookCount");
+        const bookGrid = document.getElementById("bookGrid");
+        const emptyState = document.getElementById("emptyState");
+        const resetBtn = document.getElementById("resetBtn");
 
-    <footer
-      class="bg-black/20 backdrop-blur-md p-8 mt-16 text-center max-[768px]:mt-0"
-    >
-      <div
-        class="inline-flex items-center justify-center w-10 h-10 bg-white rounded-lg font-bold text-[#667eea] mb-4"
-      >
-        <img src="./tibc_logo.png" alt="Logo" class="w-8 h-8 object-contain" />
-      </div>
-      <p class="text-white/90 text-sm">
-        © 2025 The Iroko Circle. All rights reserved.
-      </p>
-    </footer>
+        const mobileFilterTrigger = document.getElementById("mobileFilterTrigger");
+        const mobileFilterBadge = document.getElementById("mobileFilterBadge");
+        const mobileResetLink = document.getElementById("mobileResetLink");
+        const mobileQuickShelves = document.getElementById("mobileQuickShelves");
+
+        const mobileFilterSheet = document.getElementById("mobileFilterSheet");
+        const mobileFilterBackdrop = document.getElementById("mobileFilterBackdrop");
+        const mobileFilterPanel = document.getElementById("mobileFilterPanel");
+        const mobileFilterDragArea = document.getElementById("mobileFilterDragArea");
+        const mobileFilterBody = document.getElementById("mobileFilterBody");
+        const sheetActiveSummary = document.getElementById("sheetActiveSummary");
+        const sheetResetBtn = document.getElementById("sheetResetBtn");
+        const closeFilterSheetBtn = document.getElementById("closeFilterSheet");
+        const sheetGenreShelves = document.getElementById("sheetGenreShelves");
+        const sheetCountryShelves = document.getElementById("sheetCountryShelves");
+        const sheetCountriesSection = document.getElementById("sheetCountriesSection");
+        const sheetApplyBtn = document.getElementById("sheetApplyBtn");
+
+        const genreShelves = [
+          "All Books",
+          "Fiction",
+          "Historical Fiction",
+          "Crime",
+          "Romance",
+          "Family Saga",
+          "Memoir",
+          "Fantasy",
+          "Double Feature",
+        ];
+
+        const countryShelves = [
+          "Nigeria",
+          "Zimbabwe",
+          "Kenya",
+          "Senegal",
+          "Ghana",
+          "Uganda",
+          "Gambia",
+          "Cameroon",
+        ];
+
+        let activeShelf = "All Books";
+        let isSheetOpen = false;
+        let lastFocusedEl = null;
+
+        function parseCardTokens(card) {
+          const raw = card.getAttribute("data-tags") || "";
+          const tokens = [];
+          raw.split("|").forEach((tag) => {
+            const full = tag.trim().toLowerCase();
+            if (full) tokens.push(full);
+            tag.split("&").forEach((part) => {
+              const p = part.trim().toLowerCase();
+              if (p && p !== full) tokens.push(p);
+            });
+          });
+          return tokens;
+        }
+
+        const cardData = cards.map((card) => ({
+          el: card,
+          title: card.querySelector("h2")?.textContent.toLowerCase() || "",
+          author: card.querySelector("p")?.textContent.toLowerCase() || "",
+          tokens: parseCardTokens(card),
+        }));
+
+        function matchesShelf(item, shelf) {
+          if (shelf === "All Books") return true;
+          return item.tokens.includes(shelf.toLowerCase());
+        }
+
+        function countForShelf(shelf) {
+          return cardData.filter((item) => matchesShelf(item, shelf)).length;
+        }
+
+        function selectShelf(shelf) {
+          if (shelf === activeShelf && shelf !== "All Books") {
+            activeShelf = "All Books";
+          } else {
+            activeShelf = shelf;
+          }
+          renderShelves();
+          applyFilters();
+          scrollActiveQuickPillIntoView();
+        }
+
+        function scrollActiveQuickPillIntoView() {
+          if (!mobileQuickShelves) return;
+          const activeBtn = mobileQuickShelves.querySelector(
+            '.quick-shelf-btn[aria-pressed="true"]',
+          );
+          if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+            activeBtn.scrollIntoView({
+              behavior: "smooth",
+              inline: "nearest",
+              block: "nearest",
+            });
+          }
+        }
+
+        function renderShelves() {
+          const makeDesktopButton = (shelf) => {
+            const pressed = activeShelf === shelf ? "true" : "false";
+            const count = countForShelf(shelf);
+            return `
+              <button
+                type="button"
+                data-shelf="${shelf}"
+                aria-pressed="${pressed}"
+                class="shelf-btn flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold border border-transparent bg-transparent text-black/80 hover:bg-black/6 transition-colors cursor-pointer text-left"
+              >
+                <span>${shelf}</span>
+                <span class="shelf-count text-xs text-black/45 font-bold">${count}</span>
+              </button>
+            `;
+          };
+
+          const makeSheetButton = (shelf, spanFull = false) => {
+            const pressed = activeShelf === shelf ? "true" : "false";
+            const count = countForShelf(shelf);
+            return `
+              <button
+                type="button"
+                data-shelf="${shelf}"
+                aria-pressed="${pressed}"
+                class="sheet-shelf-btn ${spanFull ? "col-span-2" : ""} min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold border border-black/10 bg-white/80 text-black/85 hover:bg-white transition-colors cursor-pointer text-left active:scale-[0.99]"
+              >
+                <span class="truncate">${shelf}</span>
+                <span class="shelf-count text-xs text-black/45 font-bold shrink-0">${count}</span>
+              </button>
+            `;
+          };
+
+          const makeQuickPill = (shelf, options = {}) => {
+            const pressed = activeShelf === shelf ? "true" : "false";
+            const count = countForShelf(shelf);
+            const dismissIcon = options.dismissible
+              ? `<span class="ml-0.5 text-white/80 font-bold leading-none" aria-hidden="true">×</span>`
+              : "";
+            return `
+              <button
+                type="button"
+                data-shelf="${shelf}"
+                aria-pressed="${pressed}"
+                ${options.dismissible ? `aria-label="Clear ${shelf} filter"` : ""}
+                class="quick-shelf-btn shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-black/12 bg-white/75 text-black/80 hover:bg-white transition-colors cursor-pointer active:scale-[0.98]"
+              >
+                <span>${shelf}</span>
+                <span class="shelf-count text-[11px] text-black/45 font-bold">${count}</span>
+                ${dismissIcon}
+              </button>
+            `;
+          };
+
+          document.getElementById("genreShelves").innerHTML = genreShelves
+            .map(makeDesktopButton)
+            .join("");
+          document.getElementById("countryShelves").innerHTML = countryShelves
+            .map(makeDesktopButton)
+            .join("");
+
+          if (sheetGenreShelves) {
+            sheetGenreShelves.innerHTML = genreShelves
+              .map((shelf) => makeSheetButton(shelf, shelf === "All Books"))
+              .join("");
+          }
+          if (sheetCountryShelves) {
+            sheetCountryShelves.innerHTML = countryShelves
+              .map((shelf) => makeSheetButton(shelf, false))
+              .join("");
+          }
+
+          if (mobileQuickShelves) {
+            const prevScrollLeft = mobileQuickShelves.scrollLeft;
+            const isCountryActive = countryShelves.includes(activeShelf);
+            const quickItems = [makeQuickPill("All Books")];
+
+            if (isCountryActive) {
+              quickItems.push(makeQuickPill(activeShelf, { dismissible: true }));
+            }
+
+            genreShelves
+              .filter((shelf) => shelf !== "All Books")
+              .forEach((shelf) => quickItems.push(makeQuickPill(shelf)));
+
+            quickItems.push(`
+              <button
+                type="button"
+                id="quickCountriesBtn"
+                class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border border-black/15 bg-black/6 text-black/80 hover:bg-black/10 transition-colors cursor-pointer active:scale-[0.98]"
+              >
+                <span>Countries</span>
+                <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            `);
+
+            mobileQuickShelves.innerHTML = quickItems.join("");
+            mobileQuickShelves.scrollLeft = isCountryActive ? 0 : prevScrollLeft;
+
+            const quickCountriesBtn = document.getElementById("quickCountriesBtn");
+            if (quickCountriesBtn) {
+              quickCountriesBtn.addEventListener("click", () => {
+                openFilterSheet({ scrollToCountries: true });
+              });
+            }
+          }
+
+          document
+            .querySelectorAll(".shelf-btn, .sheet-shelf-btn, .quick-shelf-btn")
+            .forEach((btn) => {
+              btn.addEventListener("click", () => {
+                selectShelf(btn.getAttribute("data-shelf"));
+              });
+            });
+
+          syncMobileFilterChrome();
+        }
+
+        function syncMobileFilterChrome() {
+          const isShelfFiltered = activeShelf !== "All Books";
+
+          if (mobileFilterTrigger) {
+            mobileFilterTrigger.classList.toggle("bg-black", isShelfFiltered);
+            mobileFilterTrigger.classList.toggle("text-white", isShelfFiltered);
+            mobileFilterTrigger.classList.toggle("border-black", isShelfFiltered);
+            mobileFilterTrigger.classList.toggle("bg-white/85", !isShelfFiltered);
+            mobileFilterTrigger.classList.toggle("text-black", !isShelfFiltered);
+            mobileFilterTrigger.classList.toggle("border-black/20", !isShelfFiltered);
+          }
+
+          if (mobileFilterBadge) {
+            mobileFilterBadge.classList.toggle("hidden", !isShelfFiltered);
+            mobileFilterBadge.classList.toggle("inline-flex", isShelfFiltered);
+          }
+
+          if (sheetResetBtn) {
+            sheetResetBtn.classList.toggle("hidden", !isShelfFiltered);
+          }
+
+          if (sheetActiveSummary) {
+            sheetActiveSummary.textContent = isShelfFiltered
+              ? `Filtered by ${activeShelf}`
+              : "Showing all books";
+          }
+        }
+
+        function applyFilters() {
+          const q = searchInput.value.toLowerCase().trim();
+          clearSearch.classList.toggle("hidden", !q);
+          clearSearch.classList.toggle("flex", Boolean(q));
+
+          let visibleCount = 0;
+          cardData.forEach((item) => {
+            const matchesQuery =
+              !q ||
+              item.title.includes(q) ||
+              item.author.includes(q) ||
+              item.tokens.some((t) => t.includes(q));
+            const visible = matchesQuery && matchesShelf(item, activeShelf);
+            item.el.style.display = visible ? "" : "none";
+            if (visible) visibleCount += 1;
+          });
+
+          const countLabel = `${visibleCount} ${
+            visibleCount === 1 ? "book" : "books"
+          }`;
+          bookCount.textContent = countLabel;
+          bookGrid.classList.toggle("hidden", visibleCount === 0);
+          emptyState.classList.toggle("hidden", visibleCount > 0);
+
+          if (sheetApplyBtn) {
+            sheetApplyBtn.textContent =
+              visibleCount === 0
+                ? "No matching books"
+                : `Show ${countLabel}`;
+          }
+
+          if (mobileResetLink) {
+            const hasAnyFilter = activeShelf !== "All Books" || Boolean(q);
+            mobileResetLink.classList.toggle("hidden", !hasAnyFilter);
+          }
+        }
+
+        function openFilterSheet(options = {}) {
+          if (!mobileFilterSheet || isSheetOpen) return;
+          isSheetOpen = true;
+          lastFocusedEl = document.activeElement;
+          mobileFilterSheet.classList.add("is-open");
+          mobileFilterSheet.setAttribute("aria-hidden", "false");
+          if (mobileFilterTrigger) {
+            mobileFilterTrigger.setAttribute("aria-expanded", "true");
+          }
+          document.body.style.overflow = "hidden";
+
+          if (mobileFilterBody) {
+            if (options.scrollToCountries && sheetCountriesSection) {
+              requestAnimationFrame(() => {
+                sheetCountriesSection.scrollIntoView({ behavior: "smooth", block: "start" });
+              });
+            } else {
+              mobileFilterBody.scrollTop = 0;
+            }
+          }
+
+          if (closeFilterSheetBtn) {
+            setTimeout(() => closeFilterSheetBtn.focus(), 50);
+          }
+        }
+
+        function closeFilterSheet() {
+          if (!mobileFilterSheet || !isSheetOpen) return;
+          isSheetOpen = false;
+          mobileFilterSheet.classList.remove("is-open");
+          mobileFilterSheet.setAttribute("aria-hidden", "true");
+          if (mobileFilterTrigger) {
+            mobileFilterTrigger.setAttribute("aria-expanded", "false");
+          }
+          document.body.style.overflow = "";
+          if (mobileFilterPanel) {
+            mobileFilterPanel.classList.remove("is-dragging");
+            mobileFilterPanel.style.transform = "";
+          }
+          if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+            lastFocusedEl.focus();
+          }
+        }
+
+        // Touch swipe-down-to-dismiss on bottom sheet header
+        if (mobileFilterDragArea && mobileFilterPanel) {
+          let dragStartY = 0;
+          let dragDeltaY = 0;
+          let isDragging = false;
+
+          mobileFilterDragArea.addEventListener(
+            "touchstart",
+            (e) => {
+              if (!isSheetOpen || e.target.closest("button")) return;
+              dragStartY = e.touches[0].clientY;
+              dragDeltaY = 0;
+              isDragging = true;
+            },
+            { passive: true },
+          );
+
+          mobileFilterDragArea.addEventListener(
+            "touchmove",
+            (e) => {
+              if (!isDragging) return;
+              dragDeltaY = Math.max(0, e.touches[0].clientY - dragStartY);
+              if (dragDeltaY > 6) {
+                e.preventDefault();
+                mobileFilterPanel.classList.add("is-dragging");
+                mobileFilterPanel.style.transform = `translateY(${dragDeltaY}px)`;
+              }
+            },
+            { passive: false },
+          );
+
+          const finishDrag = () => {
+            if (!isDragging) return;
+            isDragging = false;
+            mobileFilterPanel.classList.remove("is-dragging");
+            mobileFilterPanel.style.transform = "";
+            if (dragDeltaY > 75) {
+              closeFilterSheet();
+            }
+            dragDeltaY = 0;
+          };
+
+          mobileFilterDragArea.addEventListener("touchend", finishDrag);
+          mobileFilterDragArea.addEventListener("touchcancel", finishDrag);
+        }
+
+        if (mobileFilterTrigger) {
+          mobileFilterTrigger.addEventListener("click", () => openFilterSheet());
+        }
+        if (mobileFilterBackdrop) {
+          mobileFilterBackdrop.addEventListener("click", closeFilterSheet);
+        }
+        if (closeFilterSheetBtn) {
+          closeFilterSheetBtn.addEventListener("click", closeFilterSheet);
+        }
+        if (sheetApplyBtn) {
+          sheetApplyBtn.addEventListener("click", closeFilterSheet);
+        }
+        if (sheetResetBtn) {
+          sheetResetBtn.addEventListener("click", () => {
+            activeShelf = "All Books";
+            renderShelves();
+            applyFilters();
+          });
+        }
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && isSheetOpen) {
+            closeFilterSheet();
+          }
+        });
+
+        window.addEventListener("resize", () => {
+          if (window.innerWidth >= 768 && isSheetOpen) {
+            closeFilterSheet();
+          }
+        });
+
+        searchInput.addEventListener("input", applyFilters);
+
+        clearSearch.addEventListener("click", () => {
+          searchInput.value = "";
+          applyFilters();
+          searchInput.focus();
+        });
+
+        function resetAllFilters() {
+          searchInput.value = "";
+          activeShelf = "All Books";
+          renderShelves();
+          applyFilters();
+        }
+
+        resetBtn.addEventListener("click", resetAllFilters);
+        if (mobileResetLink) {
+          mobileResetLink.addEventListener("click", resetAllFilters);
+        }
+
+        renderShelves();
+        applyFilters();
+      })();
+    </script>
   </body>
 </html>
