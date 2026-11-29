@@ -1,0 +1,102 @@
+{
+  "session": {
+    "slug": "david-mogo-god-hunter",
+    "title": "David Mogo, God Hunter",
+    "subtitle": "Book Review",
+    "theme": {
+      "from": "#f59e0b",
+      "to": "#b45309",
+      "text": "#ffffff",
+      "buttonText": "#b45309"
+    }
+  },
+  "book": {
+    "title": "David Mogo, God Hunter",
+    "author": "Suyi Davies Okungbowa",
+    "translator": null,
+    "cover": "./book_photo.jpg",
+    "coverAlt": "David Mogo, God Hunter Cover",
+    "tags": [
+      "Fantasy",
+      "Urban Fantasy"
+    ],
+    "synopsis": [
+      "Since the Orisha War rained thousands of deities down on the streets of Lagos, David Mogo, a demigod, has scoured Eko’s dank underbelly for a living wage as a freelance Godhunter. But when a powerful wizard conjures a legion of Taboos—feral godling-child hybrids—to seize control of the city, David must confront the consequences of his own work. Teaming up with his foster wizard, a high god’s twin sister, and a speech-impaired teenage girl, David fights to keep Lagos standing."
+    ],
+    "pullQuote": null
+  },
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "How easy was it for you to orient yourself in the world of David Mogo? Do you think the author gave you enough to work with?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 2,
+      "prompt": "What is your overall opinion of the writing style?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 3,
+      "prompt": "How would you compare this work to other fantastical books you have read before?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 4,
+      "prompt": "Who was your favourite character in the book and why were you attracted to them?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 5,
+      "prompt": "Complex characters, why?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 6,
+      "prompt": "The book explores themes of empires, resistance and bringing down structures of power, how does these themes feel relevant to the world we live in?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 7,
+      "prompt": "Let's talk about the book in general, opinions, thoughts, arguments, loopholes, what did author do excellently, what could he have done better?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 8,
+      "prompt": "What themes in the book did you notice and why was it striking for you?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 9,
+      "prompt": "How would you rate this book out of 10?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    }
+  ]
+}

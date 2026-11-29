@@ -1,0 +1,110 @@
+{
+  "session": {
+    "slug": "sweet-medicine",
+    "title": "Sweet Medicine",
+    "subtitle": "Book Review",
+    "theme": {
+      "from": "#a8e063",
+      "to": "#56ab2f",
+      "text": "#ffffff",
+      "buttonText": "#2f855a"
+    }
+  },
+  "book": {
+    "title": "Sweet Medicine",
+    "author": "Panashe Chigumadzi",
+    "translator": null,
+    "cover": "./book_photo.jpg",
+    "coverAlt": "Sweet Medicine Cover",
+    "tags": [
+      "Historical Fiction",
+      "Zimbabwe"
+    ],
+    "synopsis": [
+      "Set in Harare at the height of Zimbabwe's economic woes in 2008, Sweet Medicine tells the story of Tsitsi, a young woman who seeks agency and financial security through a clear-eyed (some might say cynical) reliance on patriarchy and the spiritual world. It explores the breakdown of the middle class, the turn to traditional/spiritual solutions for modern problems, and the lengths one will go to survive."
+    ],
+    "pullQuote": null
+  },
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "In the context of Zimbabwe's economic collapse, is Tsitsi’s reliance on 'Sweet Medicine' (spiritual intervention) a sign of desperation or resourcefulness?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 2,
+      "prompt": "How does the novel critique or explore the role of the church and traditional beliefs in modern Zimbabwean society?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 3,
+      "prompt": "Compare Tsitsi's journey to Lewa's in 'Sugar Daddy Chronicles'. Both use their bodies and relationships for security. How do their justifications differ?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 4,
+      "prompt": "What does the book suggest about the fragility of the middle class in times of national crisis?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 5,
+      "prompt": "How is the relationship between education and success portrayed? Does the book suggest that education failed Tsitsi?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 6,
+      "prompt": "Discuss the role of feminism in the novel. Is Tsitsi a feminist character in her own way, or does she uphold patriarchal structures?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 7,
+      "prompt": "The title 'Sweet Medicine' suggests a cure that is palatable. What is the 'medicine' in the story, and is it truly sweet?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 8,
+      "prompt": "How does the author use the setting of Harare to create atmosphere and tension?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 9,
+      "prompt": "What role do the secondary female characters (like her mother or friends) play in shaping Tsitsi’s decisions?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 10,
+      "prompt": "Did the ending satisfy you? What does it say about the sustainability of the choices Tsitsi made?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "session": {
+    "slug": "this-september-sun",
+    "title": "This September Sun",
+    "subtitle": "Book Review",
+    "theme": {
+      "from": "#1e3a8a",
+      "to": "#2563eb",
+      "text": "#ffffff",
+      "buttonText": "#1e3a8a"
+    }
+  },
+  "book": {
+    "title": "This September Sun",
+    "author": "Bryony Rheam",
+    "translator": null,
+    "cover": "./book_photo.jpg",
+    "coverAlt": "This September Sun Cover",
+    "tags": [
+      "Fiction",
+      "Zimbabwe",
+      "Coming of Age"
+    ],
+    "synopsis": [
+      "Set mainly in Bulawayo, Zimbabwe, This September Sun tells the story of two women — Ellie, who is just trying to make sense of her life, and her grandmother, Evelyn, whom she had a really close relationship with.",
+      "Growing up in post-independent Zimbabwe, Ellie never quite fitted in and felt stifled in her hometown, longing to escape. In the hope that she would finally find what she was looking for, she moved to the UK for her undergraduate degree, only to find out that something was still missing.",
+      "While Ellie is trying to make sense of her life, we get flashbacks to her childhood in Bulawayo, the times she spent with her grandmother, as well as glimpses into what it was like being white in pre- and post-independent Zimbabwe. Ellie's life was also filled with secrets — her family's, and especially her grandmother's.",
+      "It is not until Evelyn is brutally murdered and Ellie discovers her grandmother's diaries and letters that she is able to piece together Evelyn's life. It is only then that Ellie is finally able to answer the many questions that were left unanswered, and in a way start making sense of her life."
+    ],
+    "pullQuote": null
+  },
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "The clairvoyant had used information that Ellie told him to talk to Gran. Was he being smart or a fraud? A fake prophet?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 2,
+      "prompt": "One time, Gran had to lie against Ellie to cover up her and Miles’ relationship. Have you ever been lied against by an adult when you were a kid? How did it make you feel?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 3,
+      "prompt": "Ellie being a secretary for the meantime wasn’t ambitious enough. That was what she thought. But it was a means to an end. Which reminds me of what a creator, Adeife Adeoye said about Nigerian ladies not wanting more than hair making and nail tech. What are your thoughts? What does ambition mean to you?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 4,
+      "prompt": "Evelyn said Leo was bitter. Do you think it was because of the unrequited love he had for Evelyn?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 5,
+      "prompt": "Ellie was in charge of putting together Gran’s and Wally’s things after their death. And to be able to have done so, she must have had to compartmentalise her grief. Is that something you can do?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 6,
+      "prompt": "If you were to be a character in this book, what character would you have been?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 7,
+      "prompt": "Most liked character? Most disliked character? Why?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 8,
+      "prompt": "I’ve seen people say that ladies in their early-mid twenties who date/marry men in their thirties have daddy issues. Do you think it was the same with Evelyn and Wally?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 9,
+      "prompt": "“Buddhists believe that the soul remains on earth for some time after death before it leaves forever.” Do you believe that? Have you seen people who died somewhere else?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 10,
+      "prompt": "Given that Ellie found out the truth about Wally and her grandma, should she have told her mother and Grandpa to give them sort of closure?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    }
+  ]
+}

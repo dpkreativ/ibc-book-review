@@ -1,0 +1,111 @@
+{
+  "session": {
+    "slug": "my-life-as-a-chameleon",
+    "title": "My Life as a Chameleon",
+    "subtitle": "Book Review",
+    "theme": {
+      "from": "#c2410c",
+      "to": "#f59e0b",
+      "text": "#ffffff",
+      "buttonText": "#c2410c"
+    }
+  },
+  "book": {
+    "title": "My Life as a Chameleon",
+    "author": "Diana Anyakwo",
+    "translator": null,
+    "cover": "./book_photo.jpg",
+    "coverAlt": "My Life as a Chameleon Cover",
+    "tags": [
+      "Memoir",
+      "Identity",
+      "Coming of Age"
+    ],
+    "synopsis": [
+      "When a military coup plunges the streets of Lagos into political turmoil and her father’s condition reaches a terrifying breaking point, Lily is sent across the world into an unfamiliar environment plagued by economic hardship, structural racism, and isolation. To survive, she learns to become a “chameleon”—blending in, masking her pain, and trying to stay invisible. But as family secrets threaten to unravel everything she knows, Lily must discover how to stop hiding in the background and find a voice of her own."
+    ],
+    "pullQuote": null
+  },
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "What did you think of the book overall, the themes, the writing style and how it made you feel? Rate it from 1/10.",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 2,
+      "prompt": "Did the book meet your expectations?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 3,
+      "prompt": "Do you think the title fits the book?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 4,
+      "prompt": "If you could ask the author one question about the book, what would it be?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 5,
+      "prompt": "How does Lily change herself to fit in, and do you find her strategy relatable or tragic?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 6,
+      "prompt": "Have you ever tried to fit in?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 7,
+      "prompt": "What role does family play in Lily's struggle with identity and racism? Does her family help or hinder her sense of belonging?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 8,
+      "prompt": "Is Lily's adaptation a strength or a weakness?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 9,
+      "prompt": "Have you ever felt like a 'Chameleon,' changing yourself to blend in with different people or places? What was it like?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 10,
+      "prompt": "Is it better to fit in by adapting or stand out by being your true self?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    }
+  ]
+}

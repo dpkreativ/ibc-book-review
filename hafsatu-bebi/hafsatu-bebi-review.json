@@ -1,0 +1,150 @@
+{
+  "session": {
+    "slug": "hafsatu-bebi",
+    "title": "Hafsatu Bebi",
+    "subtitle": "Book Review",
+    "theme": {
+      "from": "#059669",
+      "to": "#064e3b",
+      "text": "#ffffff",
+      "buttonText": "#065f46"
+    }
+  },
+  "book": {
+    "title": "Hafsatu Bebi",
+    "author": "Fatima Bala",
+    "translator": null,
+    "cover": "./book_photo.jpg",
+    "coverAlt": "Hafsatu Bebi Cover",
+    "tags": [
+      "Romance",
+      "Nigeria"
+    ],
+    "synopsis": [
+      "Hafsatu Bebi by Fatima Bala is a novel about Hafsatu Gaya, a 22-year-old fashion entrepreneur in Abuja whose seemingly perfect life unravels after a reckless, fateful decision. The story, told across two timelines (late 1990s and present), explores themes of identity, deeply buried secrets, and the contrast between public personas and private truths. It highlights her journey of navigating complex family dynamics, maternal pressure, and a long-term relationship, ultimately revealing a poignant, multigenerational narrative about love and resilience."
+    ],
+    "pullQuote": null
+  },
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "What do you think of Hafsatu?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 2,
+      "prompt": "Alhaji Ringim and Ibrahim were both Muslims, yet they treated the women in their lives very differently. Does religion truly affect the way people act and think, or is it all just our personal choices?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 3,
+      "prompt": "What are your thoughts on Islamic religion and how it affects women?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 4,
+      "prompt": "Zuwaira and Ibrahim kept Hafsatu’s true paternity a secret for over two decades, out of love and protection. Do you think they made the right call? Should they have told Hafsatu about the circumstances surrounding her birth?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 5,
+      "prompt": "What was your impression of Bashir?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 6,
+      "prompt": "Zuwaira and Ibrahim’s love story was interrupted, survived abuse, displacements and even secrets. What do you think held them together?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 7,
+      "prompt": "Have you ever mistakenly made out with a family member?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 8,
+      "prompt": "Little Abu, who became Sadiq, found his mother’s dead body as a four-year-old and lost the ability to speak from trauma. He was also a constant recipient of his father’s and teachers’ abuse. How did that childhood wound show up in the adult Sadiq we saw in the book?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 9,
+      "prompt": "The author said this book contains every kind of love. Romantic love, friendship, parental love, and more. Which love story in the book moved you the most, and why?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 10,
+      "prompt": "What’s your impression of the younger Zuwaira and her bravery for leaving Alhaji’s house?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 11,
+      "prompt": "If you were in Hafsatu’s shoes, how would you react if you find out one of your parent is not really your parent?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 12,
+      "prompt": "Both Hafsatu and Sadiq sought therapy by the end of the book. Do you think therapy helps, especially in the society we live in?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 13,
+      "prompt": "How do you feel about how the book ended? Happy? Angry? Mixed emotions?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 14,
+      "prompt": "Who is your favorite character?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 15,
+      "prompt": "Would you want a man like Ibrahim and there really men like him?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    }
+  ]
+}

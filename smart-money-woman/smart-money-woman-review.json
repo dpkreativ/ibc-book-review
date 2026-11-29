@@ -1,0 +1,118 @@
+{
+  "session": {
+    "slug": "smart-money-woman",
+    "title": "The Smart Money Woman",
+    "subtitle": "Book Review",
+    "theme": {
+      "from": "#1a2980",
+      "to": "#26d0ce",
+      "text": "#ffffff",
+      "buttonText": "#001f3f"
+    }
+  },
+  "book": {
+    "title": "The Smart Money Woman",
+    "author": "Arese Ugwu",
+    "translator": null,
+    "cover": "./book_photo.jpg",
+    "coverAlt": "The Smart Money Woman Cover",
+    "tags": [
+      "Personal Finance",
+      "Fiction"
+    ],
+    "synopsis": [
+      "The smart money woman is a fictional story set in Lagos, Nigeria with lots of important personal finance lessons to teach. It tells the story of an African girl named Zuri who on the outside looks like she's financially successful but goes through a series of mishaps that help her realize she is in fact broke and needs to make better financial decisions. We follow Zuri on a journey that starts out with her being broke and navigates her way to building wealth and reaching for financial success. The book tackles debt, spending, investing, the consumerist culture of the African middle class, the fear and misconceptions surrounding money and the lack of it, love, friendships, cultural and societal pressures and the role they play in success."
+    ],
+    "pullQuote": null
+  },
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "Do you think Zuri was irresponsible or just uninformed?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 2,
+      "prompt": "In what ways can you relate to Zuri financial responsibilities struggles?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 3,
+      "prompt": "If Zuri was your friend, what advice would you give her?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 4,
+      "prompt": "Considering Adesuwa education and professional background, was she naive with the excuse she made for Soji's behaviour, or was it just a coping mechanism for her?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 5,
+      "prompt": "What do you think about Zuri's friends?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 6,
+      "prompt": "In your opinion, did Tsola appear arrogant or was his mannerism appealing?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 7,
+      "prompt": "In relationships where one is always on the receiving end of the cash, money often becomes a weapon. How true is this?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 8,
+      "prompt": "Should love be enough if financial habits don't align?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 9,
+      "prompt": "Which of the smart money lessons stood out for you? What money habits are you unlearning?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 10,
+      "prompt": "What character in the book do you relate to the most and why. What character do you relate to least, and why?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 11,
+      "prompt": "What do you rate the book and what are your thoughts in general?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    }
+  ]
+}

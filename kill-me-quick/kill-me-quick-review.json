@@ -1,0 +1,134 @@
+{
+  "session": {
+    "slug": "kill-me-quick",
+    "title": "Kill Me Quick",
+    "subtitle": "Book Review",
+    "theme": {
+      "from": "#ff3b3b",
+      "to": "#8b0000",
+      "text": "#ffffff",
+      "buttonText": "#b91c1c"
+    }
+  },
+  "book": {
+    "title": "Kill Me Quick",
+    "author": "Meja Mwangi",
+    "translator": null,
+    "cover": "./book_photo.jpg",
+    "coverAlt": "Kill Me Quick Cover",
+    "tags": [
+      "Thriller",
+      "Crime"
+    ],
+    "synopsis": [
+      "This fast-paced novel follows two young men struggling to survive in Nairobi after failing to find employment. As desperation grows, their moral boundaries are tested. With gritty realism and sharp dialogue, Meja Mwangi captures the harsh realities of urban poverty, disillusionment, and lost dreams."
+    ],
+    "pullQuote": null
+  },
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "Talk about the character, Affande.",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 2,
+      "prompt": "Talk about the character, Ngigi.",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 3,
+      "prompt": "Talk about the character, Maine.",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 4,
+      "prompt": "Talk about the character, Meja.",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 5,
+      "prompt": "Talk about the character, Sara.",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 6,
+      "prompt": "Talk about the character, Major.",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 7,
+      "prompt": "Talk about the character, Boi.",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 8,
+      "prompt": "Let's discuss the classification into mainstreet and back street.",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 9,
+      "prompt": "Talk about the character, Razor and the gang.",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 10,
+      "prompt": "Can we deduce the reasons behind the book title \"Kill me Quick\"",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 11,
+      "prompt": "What themes can be drawn from the book \"Kill me Quick?\"",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 12,
+      "prompt": "Let's talk about life at Shanty town.",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 13,
+      "prompt": "How would you rate the novel?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    }
+  ]
+}

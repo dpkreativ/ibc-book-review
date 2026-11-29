@@ -1,0 +1,146 @@
+{
+  "session": {
+    "slug": "bitter-honey",
+    "title": "Bitter Honey",
+    "subtitle": "Book Review",
+    "theme": {
+      "from": "#d4a373",
+      "to": "#bc6c25",
+      "text": "#ffffff",
+      "buttonText": "#bc6c25"
+    }
+  },
+  "book": {
+    "title": "Bitter Honey",
+    "author": "Lolá Ákínmádé",
+    "translator": null,
+    "cover": "./book_photo.jpg",
+    "coverAlt": "Bitter Honey Cover",
+    "tags": [
+      "Fiction",
+      "Gambia",
+      "Sweden"
+    ],
+    "synopsis": [
+      "Two women. Four decades. A lifetime of secrets.",
+      "1978: A scholarship draws Nancy from Gambia's warmth into Sweden's winter. When her friendship with charismatic scholar Lars blossoms into something more, she thinks she may have finally found her place. But there's more to Lars than his charming persona, and Nancy is about to discover the danger of being drawn into his world.",
+      "2006: Tina has had her taste of fame as the nation's Eurovision pop princess. But beneath her glittery façade, Tina is desperate to discover who she really is. Her mother, Nancy, seems desperate to keep the past under wraps, but will an unexpected figure help open the door?",
+      "Spanning four decades and three continents, Bitter Honey is a story of mothers, daughters, and the importance of carving your own path."
+    ],
+    "pullQuote": null
+  },
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "What were your first impressions after reading Bitter Honey?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 2,
+      "prompt": "What scene stayed with you long after you finished the book?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 3,
+      "prompt": "If you had to describe this book in three words, what would they be and why?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 4,
+      "prompt": "Did your opinion of any character change as the story progressed?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 5,
+      "prompt": "Did you think the ending was satisfying? Why or why not?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 6,
+      "prompt": "If you could ask one character a question, who would it be and what would you ask?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 7,
+      "prompt": "Did this book remind you of any real-life experiences or people?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 8,
+      "prompt": "Is forgiveness always deserved? How does the book answer that question?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 9,
+      "prompt": "What song would you choose as the soundtrack for this novel?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 10,
+      "prompt": "What conversation do you think the author wanted readers to have after closing the final page?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 11,
+      "prompt": "How did the relationship between the mother and her daughters make you feel?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 12,
+      "prompt": "Do you think parents are always aware of how their unresolved trauma affects their children?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 13,
+      "prompt": "Which family relationship felt the most heartbreaking to you, and why?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 14,
+      "prompt": "Can love exist even when it is poorly expressed?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    }
+  ]
+}

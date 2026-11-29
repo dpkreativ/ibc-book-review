@@ -1,0 +1,88 @@
+{
+  "session": {
+    "slug": "tiny-things-are-heavier",
+    "title": "Tiny Things Are Heavier",
+    "subtitle": "Book Review",
+    "theme": {
+      "from": "#374151",
+      "to": "#111827",
+      "text": "#ffffff",
+      "buttonText": "#111827"
+    }
+  },
+  "book": {
+    "title": "Tiny Things Are Heavier",
+    "author": "Esther Ifesinachi Okonkwo",
+    "translator": null,
+    "cover": "./book_photo.jpg",
+    "coverAlt": "Tiny Things Are Heavier Cover",
+    "tags": [
+      "Fiction",
+      "Nigeria"
+    ],
+    "synopsis": [
+      "Sommy, a Nigerian woman, comes to the United States for graduate school two weeks after her brother, Mezie, attempts suicide.",
+      "Plagued by the guilt of leaving Mezie behind, Sommy struggles to fit into her new life as a student and immigrant. Lonely and homesick, she soon enters a complicated relationship with her boisterous Nigerian roommate, Bayo, a relationship that plummets into deceit when Sommy falls for Bryan, a biracial American whose estranged Nigerian father left America immediately after Bryan's birth.",
+      "During summer break Sommy and Bryan visit Lagos and meet a shocking and unexpected event that exposes the cracks in Sommy's relationships and forces her to confront her notions of self and familial love."
+    ],
+    "pullQuote": null
+  },
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "Which Character stood out for you in the book?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 2,
+      "prompt": "When Sommy got involved with Bayo, do you think it was because she saw similarities of her brother's personality in him or was it a case of finding comfort in a foreign land?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 3,
+      "prompt": "Bryan and Sommy's Love story? What do you think about Their relationship?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 4,
+      "prompt": "Mezie's character, Do you think him a selfish person or just a victim?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 5,
+      "prompt": "What do you think about Sommy's family dynamics?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 6,
+      "prompt": "How did Sommy and Mezie's relationship make you feel?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 7,
+      "prompt": "What themes /message did you get from the book?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    }
+  ]
+}

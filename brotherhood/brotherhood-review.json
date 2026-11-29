@@ -1,0 +1,121 @@
+{
+  "session": {
+    "slug": "brotherhood",
+    "title": "Brotherhood",
+    "subtitle": "Book Review",
+    "theme": {
+      "from": "#8b4513",
+      "to": "#654321",
+      "text": "#ffffff",
+      "buttonText": "#8b4513"
+    }
+  },
+  "book": {
+    "title": "Brotherhood",
+    "author": "Mohamed Mbougar Sarr",
+    "translator": null,
+    "cover": "./book_photo.jpg",
+    "coverAlt": "Brotherhood Cover",
+    "tags": [
+      "Fiction",
+      "Senegal",
+      "Political"
+    ],
+    "synopsis": [
+      "Under the regime of the so-called Brotherhood, two young people are publicly executed for having loved each other. In response, their mothers begin a secret correspondence, their only outlet for the grief they share and each woman's personal reckoning with a leadership that would take her beloved child's life.",
+      "At the same time, spurred on by their indignation, a band of intellectuals and free-thinkers seeks to awaken the conscience of the cowed populace and foment rebellion by publishing an underground newspaper. While they grapple with the implications of what they have done, the regime's brutal leader begins a personal crusade to find the responsible parties.",
+      "In this brilliant analysis of tyranny and brutality, Mbougar Sarr explores the ways in which resistance and heroism can often give way to cowardice, all while giving voice to the moral ambiguities and personal struggles involved in each of his characters' search to impose the values they hold most dear."
+    ],
+    "pullQuote": null
+  },
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "At what point does maintaining personal safety and \"surviving\" cross the line into becoming an accomplice to oppression? Is silence always a form of cowardice, or can it sometimes be the only rational strategy for survival? Can a person truly be \"neutral\" on major social and political issues, or does silence always take a side?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 2,
+      "prompt": "Can violent or revolutionary acts ever be ethically justified to overthrow a tyrannical regime, or do the means inevitably corrupt the end goal?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 3,
+      "prompt": "Did the parents (Dr Malamine and Ndey Joor Camara) handle the changes in Ismaila the right way, or do you think there was a better way to go about it?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 4,
+      "prompt": "If the love of God makes you forget the love of your own, then becoming religious is a crime, do you agree with this statement?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 5,
+      "prompt": "Do Church doctrine affect or influence Societal values Or there is no difference?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 6,
+      "prompt": "What do you think of the mysteriousness of Pere Badji, do you think anyone could ever be that mysterious?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 7,
+      "prompt": "Which character do you think you would have judged differently if you had heard their side of the story first?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 8,
+      "prompt": "Do you think the exchange of letters between the two mothers helped them heal or at least deal with the reality that their kids were murdered?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 9,
+      "prompt": "Is there any character you hated at first but started to understand as the story progressed?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 10,
+      "prompt": "Which character do you think was the most hypocritical?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 11,
+      "prompt": "Which character do you dislike the most, and why?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "session": {
+    "slug": "kind-of-madness",
+    "title": "A Kind of Madness",
+    "subtitle": "Book Review",
+    "theme": {
+      "from": "#d97706",
+      "to": "#b45309",
+      "text": "#ffffff",
+      "buttonText": "#b45309"
+    }
+  },
+  "book": {
+    "title": "A Kind of Madness",
+    "author": "Uche Okonkwo",
+    "translator": null,
+    "cover": "./book_photo.jpg",
+    "coverAlt": "A Kind of Madness Cover",
+    "tags": [
+      "Fiction",
+      "Nigeria",
+      "Short Stories"
+    ],
+    "synopsis": [
+      "A searing, unflinching collection of stories set in Nigeria that explores themes of community expectations, familial strife, and the struggle for survival.",
+      "Set in contemporary Nigeria, Uche Okonkwo’s A Kind of Madness is a collection of ten stories concerned with literal madness but also those private feelings that, when left unspoken, can feel like a type of desire, desperation, hunger, fear, sadness, shame, longing.",
+      "In these stories, a young woman and her mother bask in the envy of their neighbors when the woman receives an offer of marriage from the family of a doctor living in Belgium—though when the offer fails to materialize, that envy threatens to turn vicious, pitting them both against their village. A teenage girl from a poor family is dazzled by her rich, vivacious friend, but as the friend’s behavior grows unstable and dangerous, she must decide whether to cover for her or risk telling the truth to get her the help she needs. And a lonely daughter finds herself wandering a village in eastern Nigeria in an ill-fated quest, struggling to come to terms with her mother’s mental illness.",
+      "In vivid, evocative prose, A Kind of Madness unravels the tensions between mothers and daughters, husbands and wives, best friends, siblings, and more, marking the arrival of an extraordinary new talent in fiction and inviting us all to consider: why is it that the people and places we hold closest are so often the ones that drive us to madness?"
+    ],
+    "pullQuote": null
+  },
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "What were your overall impressions of Uche Okonkwo's A Kind Of Madness? Which story resonated with you the most?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 2,
+      "prompt": "From Udoka’s story, do you think the pressure to get married comes from a genuine place of concern and care, or is it largely driven by parents’ desire to see their own dreams and expectations fulfilled?",
+      "source": "Nwunye Belgium",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 3,
+      "prompt": "Analyze the relationship between Buchi and Aunty Ifueko. Do you think there is more to their relationship than what is immediately apparent? What does their interaction reveal about their individual motivations and vulnerabilities?",
+      "source": "Shadow",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 4,
+      "prompt": "The story raises the idea of putting “the stomach before conscience.” Do you think prioritizing survival and basic needs over one’s moral conscience can ever be justified? What does the story suggest about the choices people make when faced with difficult circumstances?",
+      "source": "Debris",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 5,
+      "prompt": "Have you ever found yourself in a situation similar to that of the narrator? If so, how did the experience influence your thoughts, choices, or perception of yourself?",
+      "source": "Long Hair",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 6,
+      "prompt": "Would you describe Ebube as a weak and nonchalant man? To what extent do you think Uzoma’s actions, personality, or influence contributed to the person he became?",
+      "source": "Animals",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 7,
+      "prompt": "How does the friendship between Chekwube and Soty reveal differences in class and family background?",
+      "source": "Milk and Oil",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 8,
+      "prompt": "Does the story criticize religion itself, or does it criticize the way people sometimes practise and commercialize religion?",
+      "source": "The Harvest",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 9,
+      "prompt": "After reading the story, do you think knowledge itself is dangerous, or is it the way people understand and handle knowledge that creates problems?",
+      "source": "Eden",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 10,
+      "prompt": "Why do you think Kemi lies so much, and what purpose do her lies serve in her life? Can lying sometimes be a form of protection or survival? How does Kemi's story complicate our usual understanding of honesty?",
+      "source": "The Girl Who Lied",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 11,
+      "prompt": "After reading the story, what do you think about the idea that children are unaware of or unaffected by the struggles happening around them?",
+      "source": "Burning",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 12,
+      "prompt": "How does the novel use the belief in the ogbanje to explore the conflict between cultural beliefs and the human desire to understand, protect, and save a loved one?",
+      "source": "Someplace Where The Sun Never Sets by Nwabunike Chinedum",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 13,
+      "prompt": "Arinze is seen differently by different members of his family—as a beloved child, a source of fear, or even something “evil.” What does this reveal about how fear and belief can shape the way we treat people we love?",
+      "source": "Someplace Where The Sun Never Sets by Nwabunike Chinedum",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 14,
+      "prompt": "Is Ogadinma's decision to break her bond with Arinze an act of love, betrayal, or both?",
+      "source": "Someplace Where The Sun Never Sets by Nwabunike Chinedum",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 15,
+      "prompt": "How would you rate A Kind of Madness out of 10, and who would you recommend this book to?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    }
+  ]
+}

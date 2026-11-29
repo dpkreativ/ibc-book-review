@@ -1,0 +1,150 @@
+{
+  "session": {
+    "slug": "the-river-and-the-source",
+    "title": "The River and The Source",
+    "subtitle": "Book Review",
+    "theme": {
+      "from": "#0d9488",
+      "to": "#134e4a",
+      "text": "#ffffff",
+      "buttonText": "#0d9488"
+    }
+  },
+  "book": {
+    "title": "The River and The Source",
+    "author": "Margaret A Ogola",
+    "translator": null,
+    "cover": "./book_photo.jpg",
+    "coverAlt": "The River and The Source Cover",
+    "tags": [
+      "Family Saga",
+      "Kenya"
+    ],
+    "synopsis": [
+      "This sweeping, multi-generational novel follows the lives of four generations of women in a Kenyan family, beginning in pre-colonial times and moving into modern Kenya. Centered on Akoko, a formidable and intelligent woman, the novel explores themes of womanhood, education, faith, tradition, and resilience. It is a deeply emotional celebration of African womanhood and the quiet strength that shapes families and nations."
+    ],
+    "pullQuote": null
+  },
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "What did you think about the character of Akoko?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 2,
+      "prompt": "In what way did the novel criticise bride price while still showing its social, economic and emotional impact?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 3,
+      "prompt": "Will you say that Obura's adventure/death was a major influence or factor on how the characters' future turned out?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 4,
+      "prompt": "What aspects of Akoko's journey make her a compelling figure of resilience?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 5,
+      "prompt": "How did Awiti become the bridge between the traditional and modern world?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 6,
+      "prompt": "How do Nyabera and Akoko's widowhood strategies differ, and which approach do you think empowers women more?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 7,
+      "prompt": "Do you think that some traditional practices work?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 8,
+      "prompt": "If you had to choose one character (Akoko, Maria, Elizabeth, Vera, Wandia) as \"The Source\" of the River, whom would you choose and why?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 9,
+      "prompt": "Will you say that Akoko is a feminist, or is she just a defender of chik (tradition)?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 10,
+      "prompt": "The book shows faith evolving across generations. Is faith today more personal, more performative, or more political?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 11,
+      "prompt": "Compared to the women in the novel, are the women of our time freer? Or just constrained differently?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 12,
+      "prompt": "Where do you draw the line between respecting tradition and redefining it for your own survival?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 13,
+      "prompt": "Are we more shaped by the sacrifices of those before us — or by the choices we make in response to them?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 14,
+      "prompt": "Do you think generational sacrifices create gratitude? Or silent pressure?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 15,
+      "prompt": "According to you, who is that one character you felt like the author didn't quite do justice to?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    }
+  ]
+}

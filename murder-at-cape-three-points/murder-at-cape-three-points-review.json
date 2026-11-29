@@ -1,0 +1,87 @@
+{
+  "session": {
+    "slug": "murder-at-cape-three-points",
+    "title": "Murder at Cape Three Points",
+    "subtitle": "Book Review",
+    "theme": {
+      "from": "#117C94",
+      "to": "#0A5E72",
+      "text": "#ffffff",
+      "buttonText": "#117C94"
+    }
+  },
+  "book": {
+    "title": "Murder at Cape Three Points",
+    "author": "Kwei Quartey",
+    "translator": null,
+    "cover": "./book_photo.jpg",
+    "coverAlt": "Murder at Cape Three Points Cover",
+    "tags": [
+      "Crime",
+      "Ghana",
+      "Mystery"
+    ],
+    "synopsis": [
+      "A canoe washes up at a Ghanaian off-shore oil rig site carrying the bodies of a prominent, wealthy couple, Charles and Fiona Smith-Aidoo, who have been ritualistically murdered. Months pass with no headway from the local police, until Detective Inspector Darko Dawson of the Accra CID is dispatched to Cape Three Points. As he digs deeper, Dawson uncovers a tangle of corporate conspiracy, family vendettas, and ancient traditions that pull him into a dangerous web of secrets spanning from the oil boardrooms to the fishing villages of the Ghanaian coast."
+    ],
+    "pullQuote": null
+  },
+  "questions": [
+    {
+      "number": 1,
+      "prompt": "What were your overall impressions of the novel, and how effectively did the author combine mystery, family drama, and social commentary?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 2,
+      "prompt": "How did the setting of Ghana and the oil industry influence the plot and your reading experience? Would the story have been as effective in a different setting?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 3,
+      "prompt": "How would you evaluate Darko Dawson as a protagonist? Which of his personal struggles or character traits stood out most to you?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 4,
+      "prompt": "Which themes (family loyalty, grief, justice, corruption, wealth, revenge, etc.) were most prominent in the novel, and how were they developed throughout the story?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 5,
+      "prompt": "Did the mystery keep you engaged and guessing until the end? Were the clues, suspects, and final resolution satisfying and believable?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 6,
+      "prompt": "What emotional impact did the book have on you, and what message or lesson do you think the author wanted readers to take away from the story?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "number": 7,
+      "prompt": "What did you think about the author's writing style? Do you think it was easy to read, captivating or he missed out on a lot of climaxes?",
+      "source": null,
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    }
+  ]
+}
