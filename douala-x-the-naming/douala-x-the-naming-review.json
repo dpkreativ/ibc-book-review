@@ -1,0 +1,939 @@
+{
+  "session": {
+    "slug": "douala-x-the-naming",
+    "title": "A Long Way from Douala & The Naming",
+    "subtitle": "Double Feature Book Review",
+    "maxDurationMinutes": 120,
+    "homepageCard": {
+      "tags": [
+        "Double Feature",
+        "Cameroon & Nigeria",
+        "Fiction & Poetry"
+      ],
+      "title": "A Long Way from Douala & The Naming",
+      "authors": "Max Lobe & Chinua Ezenwa-Ohaeto",
+      "ctaLabel": "Review Books",
+      "route": "./douala-x-the-naming/"
+    },
+    "pacingBlocks": [
+      {
+        "id": "warm-up",
+        "label": "Warm-Up",
+        "durationMinutes": 10,
+        "slideRange": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "douala",
+        "label": "A Long Way from Douala",
+        "durationMinutes": 45,
+        "slideRange": [
+          3,
+          7
+        ]
+      },
+      {
+        "id": "intermission",
+        "label": "Switch to Poetry",
+        "durationMinutes": 5,
+        "slideRange": [
+          8,
+          8
+        ]
+      },
+      {
+        "id": "the-naming",
+        "label": "The Naming",
+        "durationMinutes": 45,
+        "slideRange": [
+          9,
+          12
+        ]
+      },
+      {
+        "id": "crossroads-closing",
+        "label": "Crossroads & Closing",
+        "durationMinutes": 15,
+        "slideRange": [
+          13,
+          14
+        ]
+      }
+    ]
+  },
+  "books": [
+    {
+      "id": "douala",
+      "tabLabel": "01 · A Long Way from Douala",
+      "title": "A Long Way from Douala",
+      "author": "Max Lobe",
+      "translator": "Ros Schwartz",
+      "tags": [
+        "Fiction",
+        "Cameroon",
+        "Road Trip"
+      ],
+      "coverAlt": "A Long Way from Douala Cover",
+      "hook": "A coming-of-age road trip across Cameroon filled with sharp humor, aching tenderness, and the restless pull of Europe.",
+      "synopsis": [
+        "Following the sudden death of their father in Douala, twenty-year-old Roger blames his devout mother and younger brother Jean, then vanishes north in pursuit of boza, the perilous overland route toward Europe and his dreams of football stardom.",
+        "Reluctantly pulled out of his sheltered life, Jean sets off with Simon, their charismatic childhood friend and brother-from-another-mother, tracing Roger's trail from Yaounde's chaotic bars and indifferent police stations to the night train and the uneasy borderlands of the far north.",
+        "Sprinkled with lively Camfranglais and set against the looming threat of Boko Haram, Max Lobe's novel explores family expectations, quiet desire, state neglect, and what young people are willing to risk in search of a future."
+      ]
+    },
+    {
+      "id": "the-naming",
+      "tabLabel": "02 · The Naming",
+      "title": "The Naming",
+      "author": "Chinua Ezenwa-Ohaeto",
+      "translator": null,
+      "tags": [
+        "Poetry",
+        "Nigeria",
+        "Lineage"
+      ],
+      "coverAlt": "The Naming Cover",
+      "hook": "A sweeping call to kinsmen and ancestors that weaves childhood memory, Igbo lineage, and national grief into an act of perseverance.",
+      "synopsis": [
+        "Framed as a dawn phone call to a kinsman and an invocation of our fathers' fathers, The Naming moves through three movements: Our Fathers' Fathers, Worries, and Dear Hope.",
+        "Blending English, Igbo, and Nigerian Pidgin, Chinua Ezenwa-Ohaeto pairs intimate memories of family, grief, therapy, and boyhood scars with historical and contemporary reckonings, from the Igbo Landing and the Aba Women's Protest to the Biafra War, EndSARS, and migration across the Darien Gap.",
+        "By naming the monkey's hand that claws at home and history, the collection insists on kwechiri (perseverance), tenderness, and the kind of hope that refuses to look away."
+      ]
+    }
+  ],
+  "liveSession": [
+    {
+      "slideNumber": 1,
+      "blockId": "warm-up",
+      "blockLabel": "Warm-Up",
+      "blockDurationMinutes": 10,
+      "bookScope": "both",
+      "title": "One-Word Check-In",
+      "prompt": "In one word, how did you feel at the final page of A Long Way from Douala or The Naming?",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": [
+        "Before we discuss the plot: what does the title A Long Way from Douala suggest about journey, home, and identity?",
+        "Had you read anything set in Cameroon or much African poetry before these two books?"
+      ]
+    },
+    {
+      "slideNumber": 2,
+      "blockId": "warm-up",
+      "blockLabel": "Warm-Up",
+      "blockDurationMinutes": 10,
+      "bookScope": "both",
+      "title": "Language & Texture",
+      "prompt": "How did the Camfranglais and glossary in A Long Way from Douala, and the mix of English, Igbo, and Pidgin in The Naming, affect how you read?",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": [
+        "Did any scene in Douala or any poem in The Naming make you laugh out loud? Which one?",
+        "Is there a word or slang from home that outsiders don't understand? What does it mean to you?"
+      ]
+    },
+    {
+      "slideNumber": 3,
+      "blockId": "douala",
+      "blockLabel": "Part I · Douala",
+      "blockDurationMinutes": 45,
+      "bookScope": "douala",
+      "title": "Family Tensions & Departure",
+      "prompt": "The novel opens with Pa's death, and Roger blames Ma and Jean while attacking Ma's choice of prayer over the hospital. Beyond that fight, what really pushed Roger to leave, and why does Jean agree to go after him even though he is afraid?",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": [
+        "At the celebration party, Pa and Ma both claim credit for Jean. What does that scene tell you about what parents owe children, and children their parents?",
+        "Is the discipline Roger receives 'love gone wrong,' abuse, or both? How does the book let us judge?",
+        "The pastor tells Ma to cut off her 'rotten seeds.' How does the book portray religious authority over a family without condemning faith itself?"
+      ]
+    },
+    {
+      "slideNumber": 4,
+      "blockId": "douala",
+      "blockLabel": "Part I · Douala",
+      "blockDurationMinutes": 45,
+      "bookScope": "douala",
+      "title": "The Road, The State & The North",
+      "prompt": "The Edea toll gate, Yaounde police station, Mini Ferme Melen, and the night train each show a different side of Cameroon. Which stop stayed with you most, and what did it reveal about the state and the north-south divide?",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": [
+        "The characters joke about corruption, tips, and searches, yet they are scared. What does laughter do for them politically?",
+        "Southerners mostly joke or look away while northerners are searched and blamed. How does the author portray Boko Haram and fear without turning a region or religion into a villain?",
+        "How do phones, Facebook, radio, and state TV shape what the characters know and believe?"
+      ]
+    },
+    {
+      "slideNumber": 5,
+      "blockId": "douala",
+      "blockLabel": "Part I · Douala",
+      "blockDurationMinutes": 45,
+      "bookScope": "douala",
+      "title": "Friendship, Desire & Masculinity",
+      "prompt": "Simon and Jean are called brothers, yet the fear of being seen as 'soft' runs through the whole trip. What does their chosen-family bond hold and hide, and what is really driving Simon's cruel outburst in Maroua?",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": [
+        "Roger's athlete bravado, Simon's composure, Pa's drinking, Jean's tears: which versions of manhood protect these men, and which trap them?",
+        "Jean says he is crying partly because of Simon and grows jealous when Simon spends time with others. How does the narration show his feelings before he names them?",
+        "How would you describe Simon? Where is he strongest, and where does he fall short?"
+      ]
+    },
+    {
+      "slideNumber": 6,
+      "blockId": "douala",
+      "blockLabel": "Part I · Douala",
+      "blockDurationMinutes": 45,
+      "bookScope": "douala",
+      "title": "Boza & Ma's Backstory",
+      "prompt": "Simon asks why so many people want to leave a country so rich in beauty. Who benefits from boza, and who pays? And once we learn Ma's history from Simon, does it change how you read her treatment of Roger?",
+      "isSpoiler": true,
+      "spoilerText": "Contains spoilers about Ma's past as told by Simon in Garoua.",
+      "backupFollowUps": [
+        "On campus, posters promise futures in Europe while Oumarou the teacher hasn't been paid in months. How do these details answer Simon's question?",
+        "What do you make of Jean learning Ma's history from Simon instead of from her?",
+        "What did the flashbacks add that a straight chronology wouldn't?"
+      ]
+    },
+    {
+      "slideNumber": 7,
+      "blockId": "douala",
+      "blockLabel": "Part I · Douala",
+      "blockDurationMinutes": 45,
+      "bookScope": "douala",
+      "title": "The Unfinished Ending",
+      "prompt": "After the news at Alhadji Bassirou's house, the novel ends with the search unfinished and Jean on the phone with Ma. Is that ending hopeful, bleak, or both? What would you want Jean to say?",
+      "isSpoiler": true,
+      "spoilerText": "Contains spoilers about Roger/Hazim Mouzzafar and the final scene in Maroua.",
+      "backupFollowUps": [
+        "Boza means victory. Who actually gets victories in this book?",
+        "Kotto lives in Paris, Mbeng looms in every conversation, and the author writes from Switzerland. What does seeing Cameroon from this distance add or lose?"
+      ]
+    },
+    {
+      "slideNumber": 8,
+      "blockId": "intermission",
+      "blockLabel": "Intermission",
+      "blockDurationMinutes": 5,
+      "bookScope": "both",
+      "title": "Switch to The Naming",
+      "prompt": "Quick 5-minute reset before poetry. Pull up your copy of The Naming and pick one line, stanza, or short poem you want to read aloud when we resume.",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": []
+    },
+    {
+      "slideNumber": 9,
+      "blockId": "the-naming",
+      "blockLabel": "Part II · The Naming",
+      "blockDurationMinutes": 45,
+      "bookScope": "the-naming",
+      "title": "Voices Aloud (10 mins)",
+      "prompt": "Which poem or line did you mark first? Read it aloud if you'd like and tell us what caught you.",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": [
+        "How did it feel to read poems that talk to ancestors as though they were in the room?",
+        "What do you usually look for in a poem, and did this collection challenge or confirm that?"
+      ]
+    },
+    {
+      "slideNumber": 10,
+      "blockId": "the-naming",
+      "blockLabel": "Part II · The Naming",
+      "blockDurationMinutes": 45,
+      "bookScope": "the-naming",
+      "title": "The Phone Call & The Monkey's Hand",
+      "prompt": "A Call at Dawn frames the entire collection as a phone call to a kinsman and our fathers' fathers, closing with A Call's Dusk. What does that framing do, and what does the 'monkey's hand' come to mean by the end?",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": [
+        "Who is the speaker, and how does he change from the first poem to the last?",
+        "What did you make of the closing poem and its hand-off ('Dear kinsman, Nwanne m, it is now your turn')?",
+        "How do traditional ritual (kola, nzu, ancestors) and modern life (therapy, social media, algorithms) sit together in the poems?"
+      ]
+    },
+    {
+      "slideNumber": 11,
+      "blockId": "the-naming",
+      "blockLabel": "Part II · The Naming",
+      "blockDurationMinutes": 45,
+      "bookScope": "the-naming",
+      "title": "Intimate Memory vs. Public History",
+      "prompt": "The book moves from playful childhood and father-grief poems (Memorabilia, The Navel, Keloid) into historical and recent violence (Igbo Landing, Uga, Aba, Biafra, EndSARS, Ozubulu). Does remembering really protect the dead from being killed a second time?",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": [
+        "Which childhood poem worked best for you, and how do the poems about the speaker's father show grief?",
+        "In the EndSARS poem, the speaker is torn between the killings and the denials. Why can denial feel like a second harm?",
+        "How do the poems about mothers, sisters, and the teenage mother show women as keepers of memory and courage?"
+      ]
+    },
+    {
+      "slideNumber": 12,
+      "blockId": "the-naming",
+      "blockLabel": "Part II · The Naming",
+      "blockDurationMinutes": 45,
+      "bookScope": "the-naming",
+      "title": "Manhood, Humor & Kwechiri",
+      "prompt": "Look at therapy, tears, tenderness, and street humor (like the Keke driver facing a trailer) in the collection. What kinds of manhood does the speaker try on or put down, and what is the difference between hope and optimism here?",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": [
+        "The speaker says he loves his country but it does not love him back. How does the book hold love and anger together?",
+        "Where is hope strongest in the collection: prayer, family, friendship, forgiveness, or humor?",
+        "How do humor and pop culture (Bob Marley, Burna Boy, PlayStation, Donald Glover) work against the heaviness?"
+      ]
+    },
+    {
+      "slideNumber": 13,
+      "blockId": "crossroads-closing",
+      "blockLabel": "Part III · Crossroads",
+      "blockDurationMinutes": 10,
+      "bookScope": "both",
+      "title": "Both Books in Dialogue (Pick One)",
+      "prompt": "Option A (Names): Roger sheds names (Roger Milla, Joker, Hazim Mouzzafar) to escape, while Chinualumogu chants his lineage (Obashi to Ezenwa) to stay anchored. What does a name give someone, and what does it take away?\n\nOption B (Leaving): Compare Roger chasing boza with At the Darien Gap and On Chinualumogu Once Living in Lincoln, Nebraska. How do both books complicate the idea of leaving as the 'answer'?",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": [
+        "Both books put sharp humor right next to terror (Boko Haram checkpoints, the Maiduguri bombing, EndSARS). When does humor help people survive, and when does it stop them from facing something?",
+        "How do both books speak to a reader who lives far from the places they describe?"
+      ]
+    },
+    {
+      "slideNumber": 14,
+      "blockId": "crossroads-closing",
+      "blockLabel": "Closing Round",
+      "blockDurationMinutes": 5,
+      "bookScope": "both",
+      "title": "One-Sentence Personal Reflection",
+      "prompt": "Answer in one short sentence (pick whichever resonates most):\n• Who is the 'Simon' in your life, someone who would go the long way with you?\n• What would your own short call to a kinsman say at dawn?",
+      "isSpoiler": false,
+      "spoilerText": null,
+      "backupFollowUps": [
+        "Do you know the story behind your name? What does it carry?",
+        "Was there a path chosen for you by family? How did you respond?",
+        "When something in your country, city, or community hurts, how do you hold love and anger at once?"
+      ]
+    }
+  ],
+  "questionVault": {
+    "douala": {
+      "byLevel": [
+        {
+          "id": "douala-level-1",
+          "level": "Level 1: Warm-up",
+          "description": "Everyone can join",
+          "questions": [
+            {
+              "id": "d-l1-1",
+              "text": "Before we discuss the plot: what does the title A Long Way from Douala suggest about journey, home and identity?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l1-2",
+              "text": "Which character did you most enjoy spending time with, and who drove you crazy?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l1-3",
+              "text": "Did any scene make you laugh out loud? Which one?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l1-4",
+              "text": "How did the Camfranglais and the glossary affect your reading?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l1-5",
+              "text": "In one word, how did you feel at the final page?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l1-6",
+              "text": "Had you read anything set in Cameroon or by a Cameroonian or Swiss-Cameroonian author before?",
+              "isSpoiler": false
+            }
+          ]
+        },
+        {
+          "id": "douala-level-2",
+          "level": "Level 2: Core questions",
+          "description": "Plot, characters, themes",
+          "questions": [
+            {
+              "id": "d-l2-1",
+              "text": "The novel opens with Pa's death. How do the first three chapters set up the tensions in the family?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l2-2",
+              "text": "Roger blames Ma and Jean for Pa's death. What do you make of that accusation, and of Ma's choice of prayer over hospital?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l2-3",
+              "text": "List the reasons Roger might have left. Which feels most important to you?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l2-4",
+              "text": "Why does Jean agree to the journey even though he is afraid? How much is love, shame, or Simon?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l2-5",
+              "text": "How would you describe Simon? Where is he strongest, and where does he fall short?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l2-6",
+              "text": "The police scene, the toll gate, Mini Ferme Melen and the train each show a different side of the country. Which stayed with you, and what did it reveal?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l2-7",
+              "text": "How do phones, Facebook, radio and state TV shape what the characters know and believe?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l2-8",
+              "text": "What did you think of the flashbacks? What did they add that a straight chronology wouldn't?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l2-9",
+              "text": "Which moment surprised you most? (e.g., what Simon tells Jean about Ma; the news at Alhadji Bassirou's house.)",
+              "isSpoiler": true
+            }
+          ]
+        },
+        {
+          "id": "douala-level-3",
+          "level": "Level 3: Deeper questions",
+          "description": "Thematic deep dives",
+          "questions": [
+            {
+              "id": "d-l3-1",
+              "topic": "Identity",
+              "text": "Roger is Roger, Roger Milla, Joker and Hazim. Jean is Choupi, Johnny, Norbert. What does a new name give someone, and what does it take away?",
+              "isSpoiler": true
+            },
+            {
+              "id": "d-l3-2",
+              "topic": "Migration",
+              "text": "Simon asks why so many people want to leave a country so rich in beauty. How would you answer him, using the book's evidence?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l3-3",
+              "topic": "Migration",
+              "text": "Who benefits from boza, and who pays? Think of the mothers, the middlemen, the migrants, the families who sell what they own.",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l3-4",
+              "topic": "Family",
+              "text": "What do parents owe their children, and children their parents? Think of the party where Jean is predicted to lift the family up.",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l3-5",
+              "topic": "Family",
+              "text": "Is the discipline Roger receives 'love gone wrong,' abuse, or both? How does the book let us judge?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l3-6",
+              "topic": "Friendship",
+              "text": "Simon and Jean are called brothers. What does that chosen-family bond hold, and what does it hide?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l3-7",
+              "topic": "Political instability",
+              "text": "The characters joke about corruption, tips and searches, yet they are scared. What does laughter do for them politically?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l3-8",
+              "topic": "Political instability",
+              "text": "The south mostly ignores the north's violence. What does the novel suggest about whose suffering is seen and whose isn't?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l3-9",
+              "topic": "Masculinity",
+              "text": "Roger's athlete bravado, Simon's composure, Pa's drinking, Jean's tears: what versions of manhood does the book put on display, and which seem to cost the most?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l3-10",
+              "topic": "Masculinity",
+              "text": "Where do you hear the fear of being 'soft' in the story, and what does it make people do?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l3-11",
+              "topic": "Hope",
+              "text": "Boza means victory. Who gets victories in this book? Where do you see hope in prayer, football, friendship, and humor?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l3-12",
+              "topic": "The African diaspora",
+              "text": "Kotto lives in Paris, Mbeng looms in every conversation, and the author writes from Switzerland. What does it add to see Cameroon from this distance, and what might be lost?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l3-13",
+              "topic": "The African diaspora",
+              "text": "How does the book challenge or complicate the idea of Europe as the 'answer'?",
+              "isSpoiler": false
+            }
+          ]
+        },
+        {
+          "id": "douala-level-4",
+          "level": "Level 4: Personal reflections",
+          "description": "Short one-sentence prompts",
+          "questions": [
+            {
+              "id": "d-l4-1",
+              "text": "Have you ever left a place, or watched someone leave, and wondered what they took with them?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l4-2",
+              "text": "Was there a path chosen for you by family? How did you respond?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l4-3",
+              "text": "Is there a word or slang from home that outsiders don't understand? What does it mean to you?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l4-4",
+              "text": "Who is the 'Simon' in your life, someone who would go the long way with you?",
+              "isSpoiler": false
+            },
+            {
+              "id": "d-l4-5",
+              "text": "Think of a time you followed someone into a risk, or turned back. What did you learn?",
+              "isSpoiler": false
+            }
+          ]
+        }
+      ],
+      "byTheme": [
+        {
+          "id": "d-t1",
+          "number": 1,
+          "theme": "Leaving home and what we carry",
+          "start": "Who in the book leaves, and who is left behind? Does leaving ever look easy for anyone?",
+          "dig": "Jean has never been beyond Douala and Yaounde before this trip. What does he notice as he travels, and what does he carry with him (the Bible, the psalms, his phone, his mother's voice)?",
+          "stretch": "The title says 'a long way from Douala.' Is the distance in the book measured in kilometers, in understanding, or in something else?",
+          "isSpoiler": false
+        },
+        {
+          "id": "d-t2",
+          "number": 2,
+          "theme": "Family expectation and violence",
+          "start": "At the celebration party, Pa and Ma both claim credit for Jean. What does that scene tell you about what this family wants from its sons?",
+          "dig": "Roger is beaten for small things and Jean is shielded. How does the book show each boy living with that difference? Does Jean see his own privilege?",
+          "stretch": "Once we learn Ma's history, does it change how you read her treatment of Roger? What do you make of Jean learning it from Simon instead of from her?",
+          "isSpoiler": true
+        },
+        {
+          "id": "d-t3",
+          "number": 3,
+          "theme": "Migration and the dream of Europe",
+          "start": "What is boza, and why does the word carry hope for some and fear for others?",
+          "dig": "On campus, posters promise futures in Europe, while Oumarou the teacher hasn't been paid in months. How do these details explain why leaving looks sensible to so many?",
+          "stretch": "Simon asks why people are so desperate to go when the country is so beautiful. Is the novel answering him, or leaving the question open?",
+          "isSpoiler": false
+        },
+        {
+          "id": "d-t4",
+          "number": 4,
+          "theme": "Faith and its uses",
+          "start": "Where do you see faith helping the characters? Where does it hurt them?",
+          "dig": "Compare Ma's trust in her pastor, Simon's psalms on the N3 and the train passengers learning Qur'an verses in the dark. What is each person hoping prayer will do?",
+          "stretch": "The pastor tells Ma to cut off her 'rotten seeds.' How does the book portray the power of religious authority over a family, without condemning faith itself?",
+          "isSpoiler": false
+        },
+        {
+          "id": "d-t5",
+          "number": 5,
+          "theme": "Friendship and desire",
+          "start": "What makes the bond between Jean and Simon feel real? Which small gestures stood out?",
+          "dig": "Jean says he is crying partly because of Simon, and he grows jealous when Simon spends time with others. How does the narration show his feelings before he names them?",
+          "stretch": "Simon's outburst in Maroua is cruel and Jean takes it hard. What might be driving it? What do you make of how the two end the book?",
+          "isSpoiler": true
+        },
+        {
+          "id": "d-t6",
+          "number": 6,
+          "theme": "Masculinity",
+          "start": "Which male character did you feel most for, and why?",
+          "dig": "Roger plays hero, Simon plays the steady leader, Pa jokes and drinks, Jean cries. Which of these performances seem to protect these men, and which trap them?",
+          "stretch": "Where do tenderness between men and the fear of being seen as 'soft' collide in the story?",
+          "isSpoiler": false
+        },
+        {
+          "id": "d-t7",
+          "number": 7,
+          "theme": "A divided country and state failure",
+          "start": "Which encounter (the toll gate, the police station, the checkpoints, the TV documentary) revealed the most about the state?",
+          "dig": "Inspector Fouda tells the family she won't search for a 'badly brought-up' boy. What does the scene say about who the police protect and who they dismiss?",
+          "stretch": "The family's response to the police is distrust, so they turn to Facebook, relatives and favors. What replaces the state in this book, and what are the limits?",
+          "isSpoiler": false
+        },
+        {
+          "id": "d-t8",
+          "number": 8,
+          "theme": "The Boko Haram threat: distant, then near",
+          "start": "When does Boko Haram first appear for Jean, and how seriously does he take it?",
+          "dig": "Track how the threat grows: a news item, an argument at a roadside restaurant, checkpoints in Yaounde, the stalled train, Oumarou's stories. What does this progression do to the reader?",
+          "stretch": "Southerners in the book mostly joke or look away while northerners are searched and blamed. How does the author portray fear without turning a region or religion into a villain?",
+          "isSpoiler": false
+        },
+        {
+          "id": "d-t9",
+          "number": 9,
+          "theme": "Hope, humor and survival",
+          "start": "Which scene made you laugh, and what was the laughter covering?",
+          "dig": "The book is full of comic set-pieces next to real danger. When does humor help the characters survive, and when does it stop them from facing something?",
+          "stretch": "The novel ends with the search unfinished and Jean on the phone with Ma. Is that ending hopeful, bleak, or both? What would you want Jean to say?",
+          "isSpoiler": true
+        }
+      ]
+    },
+    "theNaming": {
+      "byLevel": [
+        {
+          "id": "naming-level-1",
+          "level": "Level 1: Warm-up",
+          "description": "Everyone can join",
+          "questions": [
+            {
+              "id": "n-l1-1",
+              "text": "Which poem or line did you mark first? Read it aloud if you'd like and tell us what caught you.",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l1-2",
+              "text": "What did you notice about the book's language, with its mix of English, Igbo and Pidgin?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l1-3",
+              "text": "Did any poem make you laugh? Which?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l1-4",
+              "text": "How did it feel to read poems that talk to ancestors as though they were in the room?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l1-5",
+              "text": "If you had to give the book one word, what would it be?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l1-6",
+              "text": "Had you read much African poetry before? What do you usually look for in a poem?",
+              "isSpoiler": false
+            }
+          ]
+        },
+        {
+          "id": "naming-level-2",
+          "level": "Level 2: Core questions",
+          "description": "Poems, speaker, themes",
+          "questions": [
+            {
+              "id": "n-l2-1",
+              "text": "'A Call at Dawn' sets up the whole book as a phone call. What does that framing do for the poems that follow?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l2-2",
+              "text": "Who is the speaker, and how does he change from the first poem to the last?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l2-3",
+              "text": "What does the monkey's hand mean to you in the opening poems? Did your reading change by the end?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l2-4",
+              "text": "The childhood poems (clouds, teeth, navel, keloid, colors) turn ordinary details into stories. Which one worked best for you, and why?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l2-5",
+              "text": "How do the poems about the speaker's father show grief?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l2-6",
+              "text": "How do the dated, historical poems (the Igbo Landing, Uga, Aba, Biafra) change the tone of the book?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l2-7",
+              "text": "What do the poems about recent violence ask of the reader?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l2-8",
+              "text": "How do humor and pop culture work against the heaviness?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l2-9",
+              "text": "What did you make of the book's closing poem and its hand-off?",
+              "isSpoiler": false
+            }
+          ]
+        },
+        {
+          "id": "naming-level-3",
+          "level": "Level 3: Deeper questions",
+          "description": "Thematic deep dives",
+          "questions": [
+            {
+              "id": "n-l3-1",
+              "topic": "Identity and naming",
+              "text": "The speaker repeats his lineage and his name. What does it mean to say a name as a form of prayer, claim or protest?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l3-2",
+              "topic": "Ancestry and history",
+              "text": "The speaker says remembering protects the dead from being killed a second time. Do you agree? What does the book suggest we owe those who came before us?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l3-3",
+              "topic": "Ancestry and history",
+              "text": "Why does the speaker move between stories of slavery, colonial repression, civil war and present-day violence? What does it say about continuity?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l3-4",
+              "topic": "Family",
+              "text": "What does the family offer the speaker: protection, burden, or both?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l3-5",
+              "topic": "Family",
+              "text": "How do the poems about mothers, sisters and the teenage mother show women as keepers of memory and courage?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l3-6",
+              "topic": "Political instability",
+              "text": "The speaker says he loves his country but it does not love him back. How does the book hold love and anger together?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l3-7",
+              "topic": "Political instability",
+              "text": "In the EndSARS poem, the speaker is torn between the killings and the denials. Why can denial feel like a second harm?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l3-8",
+              "topic": "Masculinity",
+              "text": "What kinds of manhood does the speaker try on, and which does he put down? Look at therapy, tears, tenderness, pride in lineage.",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l3-9",
+              "topic": "Hope and faith",
+              "text": "What is the difference between hope and optimism in this book? Where is hope strongest: prayer, family, friendship, forgiveness, or humor?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l3-10",
+              "topic": "Hope and faith",
+              "text": "How do traditional ritual and modern life (therapy, social media, algorithms) sit together in the poems?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l3-11",
+              "topic": "Migration and the African diaspora",
+              "text": "The Lincoln poem and the Darien Gap poem look at leaving from two angles. What does each say about home, belonging and the passport?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l3-12",
+              "topic": "Migration and the African diaspora",
+              "text": "How does the book speak to a reader who lives far from the places it describes?",
+              "isSpoiler": false
+            }
+          ]
+        },
+        {
+          "id": "naming-level-4",
+          "level": "Level 4: Personal reflections",
+          "description": "Short one-sentence prompts",
+          "questions": [
+            {
+              "id": "n-l4-1",
+              "text": "Do you know the story behind your name? What does it carry?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l4-2",
+              "text": "Is there a family object, scar or memory whose story has changed as you retold it?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l4-3",
+              "text": "Who are the 'fathers' fathers' or elders you turn to, in memory or in life?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l4-4",
+              "text": "When something in your country, city or community hurts, how do you hold love and anger at once?",
+              "isSpoiler": false
+            },
+            {
+              "id": "n-l4-5",
+              "text": "What would your own short call to a kinsman say at dawn?",
+              "isSpoiler": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "companionGuide": {
+    "anchorPoems": [
+      {
+        "title": "A Call at Dawn",
+        "section": "Our Fathers' Fathers",
+        "note": "Sets up the phone call framing, the invocation of ancestors, and the 'monkey's hand.'"
+      },
+      {
+        "title": "Memorabilia",
+        "section": "Our Fathers' Fathers",
+        "note": "Grief for the speaker's father, dreams, and wearing his father's jacket."
+      },
+      {
+        "title": "There Is a New Philosophy Now Called Kwechiri, to Persevere",
+        "section": "Our Fathers' Fathers",
+        "note": "Perseverance, vulnerability, and the Pidgin humor of the Keke driver facing a trailer."
+      },
+      {
+        "title": "The World Will Never Run Out of Bad News",
+        "section": "Worries",
+        "note": "EndSARS protests, police brutality, denial, and why forgetting is a second killing."
+      },
+      {
+        "title": "At the Darien Gap",
+        "section": "Worries",
+        "note": "Obinna's desperate journey to leave; pairs directly with Roger's boza quest."
+      },
+      {
+        "title": "On Chinualumogu Once Living in Lincoln, Nebraska",
+        "section": "Dear Hope",
+        "note": "Belonging, accents, passports, and life in the diaspora."
+      },
+      {
+        "title": "A Call's Dusk",
+        "section": "Dear Hope",
+        "note": "Closes the prayer, affirms the meaning of his name, and hands the turn to the kinsman."
+      }
+    ],
+    "glossary": {
+      "camfranglais": [
+        {
+          "term": "boza",
+          "meaning": "Expression used by Central and West African migrants attempting to reach Europe when they cross the border; means 'victory.'"
+        },
+        {
+          "term": "bozayer",
+          "meaning": "Person attempting boza."
+        },
+        {
+          "term": "Mbeng",
+          "meaning": "France / Europe."
+        },
+        {
+          "term": "mougou / gaou",
+          "meaning": "A wimp or loser."
+        },
+        {
+          "term": "tourne-dos",
+          "meaning": "Roadside restaurant where customers eat with their backs turned to the road."
+        },
+        {
+          "term": "kongossa",
+          "meaning": "Gossip."
+        },
+        {
+          "term": "bassogol sogol",
+          "meaning": "Ancestors."
+        },
+        {
+          "term": "mboundja / touma",
+          "meaning": "Football slang: 'shoot!' / 'pass the ball.'"
+        },
+        {
+          "term": "feyman",
+          "meaning": "Swindler."
+        }
+      ],
+      "igboAndPidgin": [
+        {
+          "term": "Nwanne m",
+          "meaning": "Igbo for sibling, brother, sister, cousin, or kinsman."
+        },
+        {
+          "term": "Chukwu Okike",
+          "meaning": "The greatest force, creator, and God of all existence in Igbo cosmology."
+        },
+        {
+          "term": "Chinualumogu",
+          "meaning": "The poet's full first name, loosely meaning 'Chi fight for me.'"
+        },
+        {
+          "term": "Alandiiche",
+          "meaning": "The domain of the ancestors in Igbo cosmology."
+        },
+        {
+          "term": "Kwechiri",
+          "meaning": "To persevere (alongside derivatives like 'no gree for anybody')."
+        },
+        {
+          "term": "Ekwe",
+          "meaning": "Igbo slit drum."
+        },
+        {
+          "term": "Nzu",
+          "meaning": "Kaolin or calabash chalk used in rituals and offerings."
+        },
+        {
+          "term": "Iseee!",
+          "meaning": "Igbo affirmation meaning 'Let it be so.'"
+        },
+        {
+          "term": "I don talk as e dey do me",
+          "meaning": "Nigerian Pidgin for 'This is how I feel' (Igbo: E kwugo m ka-osi eme m)."
+        }
+      ]
+    }
+  }
+}

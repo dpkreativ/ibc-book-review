@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../tibc_logo.png" />
+    <title>A Long Way from Douala &amp; The Naming: Double Feature Book Review</title>
+    <meta
+      name="description"
+      content="Double feature book review of Max Lobe's A Long Way from Douala (translated by Ros Schwartz) and Chinua Ezenwa-Ohaeto's The Naming, with a 2-hour live session deck, full question banks, anchor poems, and glossary."
+    />
+    <meta
+      name="keywords"
+      content="A Long Way from Douala, Max Lobe, Ros Schwartz, The Naming, Chinua Ezenwa-Ohaeto, Cameroon literature, Nigerian poetry, African literature, book club questions, Iroko Circle"
+    />
+    <meta name="robots" content="index,follow" />
+    <meta
+      property="og:title"
+      content="A Long Way from Douala &amp; The Naming: Double Feature Book Review"
+    />
+    <meta
+      property="og:description"
+      content="A 2-hour double feature book review pairing Max Lobe's A Long Way from Douala with Chinua Ezenwa-Ohaeto's The Naming."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="The Iroko Circle" />
+    <meta property="og:image" content="douala.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="A Long Way from Douala &amp; The Naming: Double Feature Book Review"
+    />
+    <meta
+      name="twitter:description"
+      content="Double feature book club discussion guide for A Long Way from Douala and The Naming."
+    />
+    <meta name="twitter:image" content="douala.jpg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../styles.css" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Lato", sans-serif;
+        --font-serif: "Lato", sans-serif;
+      }
+
+      body {
+        font-family: var(--font-sans);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: var(--font-serif);
+      }
+
+      /* Smooth panel fade for hero & slide switches */
+      @keyframes softFadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-soft-fade {
+        animation: softFadeUp 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* Accordion smooth chevron */
+      .accordion-chevron {
+        transition: transform 220ms ease;
+      }
+      .accordion-open .accordion-chevron {
+        transform: rotate(180deg);
+      }
+    </style>
+  </head>
+  <body
+    class="text-white min-h-screen relative overflow-x-hidden antialiased leading-relaxed bg-[#1c1917]"
+  >
+    <!-- Dual Cross-Fading Background Images with Overlay -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden">
+      <div
+        id="bgLayerDouala"
+        class="absolute inset-0 bg-[url('douala.jpg')] bg-center bg-cover scale-105 transition-opacity duration-700 opacity-100"
+      ></div>
+      <div
+        id="bgLayerNaming"
+        class="absolute inset-0 bg-[url('ohaeto-the-naming.jpg')] bg-center bg-cover scale-105 transition-opacity duration-700 opacity-0"
+      ></div>
+      <div class="absolute inset-0 bg-black/70 backdrop-blur-[16px]"></div>
+    </div>
+
+    <!-- Floating Shapes -->
+    <div
+      class="fixed rounded-full opacity-10 pointer-events-none animate-float-random w-[100px] h-[100px] bg-white top-[10%] left-[5%]"
+    ></div>
+    <div
+      class="fixed rounded-full opacity-10 pointer-events-none animate-float-random w-[150px] h-[150px] bg-white bottom-[10%] right-[10%] [animation-delay:5s]"
+    ></div>
+    <div
+      class="fixed rounded-full opacity-10 pointer-events-none animate-float-random w-[80px] h-[80px] bg-white top-[50%] right-[5%] [animation-delay:10s]"
+    ></div>
+
+    <!-- Floating Back Button -->
+    <a
+      href="../"
+      class="fixed top-5 left-4 md:top-6 md:left-8 z-40 flex items-center justify-center w-[40px] h-[40px] rounded-full bg-white text-[#2d3748] text-lg no-underline shadow-md transition-all duration-300 ease-in-out hover:-translate-x-1 hover:shadow-lg"
+      aria-label="Back to Home"
+    >
+      ←
+    </a>
+
+    <!-- Hero Section: Tabbed Dual-Book Hero -->
+    <section
+      class="max-w-[1200px] mx-auto pt-20 md:pt-14 pb-10 px-4 sm:px-6 md:px-8 animate-fade-in"
+    >
+      <!-- Book Switcher Tabs -->
+      <div class="flex flex-col items-center md:items-start mb-8 md:mb-10">
+
+        <div
+          id="heroBookTabs"
+          role="tablist"
+          aria-label="Select featured book"
+          class="inline-flex flex-wrap justify-center md:justify-start gap-1.5 bg-black/35 backdrop-blur-xl border border-white/15 p-1.5 rounded-2xl sm:rounded-full max-w-full"
+        ></div>
+      </div>
+
+      <!-- Dual-Book Content Grid -->
+      <div
+        id="heroContentGrid"
+        class="grid gap-10 md:gap-12 items-center grid-cols-1 md:grid-cols-2 text-center md:text-left"
+      >
+        <!-- Left: Book Metadata & Synopsis -->
+        <div
+          id="heroTextColumn"
+          class="md:order-1 order-2 md:min-h-[470px] flex flex-col justify-center min-w-0"
+        >
+          <h1
+            id="heroTitle"
+            class="text-4xl sm:text-5xl md:text-6xl text-white mb-2 font-serif font-bold leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]"
+          >
+            A Long Way from Douala
+          </h1>
+
+          <div class="mb-5 flex flex-col items-center md:items-start">
+            <h2
+              id="heroAuthor"
+              class="text-xl md:text-2xl font-normal text-white/85 pb-3 font-serif border-b-2 border-white/30 inline-block"
+            >
+              Max Lobe
+            </h2>
+            <p
+              id="heroTranslator"
+              class="text-sm md:text-base text-amber-200/95 font-semibold mt-2.5 min-h-[1.5rem]"
+            >
+              Translated by Ros Schwartz
+            </p>
+          </div>
+
+          <p
+            id="heroHook"
+            class="text-base sm:text-lg text-white font-semibold leading-relaxed mb-5"
+          ></p>
+
+          <div
+            id="heroSynopsis"
+            class="space-y-4 text-white/90 text-sm sm:text-base leading-relaxed"
+          ></div>
+        </div>
+
+        <!-- Right: Book Cover & Tags -->
+        <div
+          class="flex flex-col items-center animate-slide-in-right md:order-2 order-1 min-w-0"
+        >
+          <div
+            id="heroCoverFrame"
+            class="w-full max-w-[330px] sm:max-w-[350px] aspect-[2/3] max-h-[500px] rounded-[20px] my-2 md:my-6 mx-auto relative overflow-hidden shadow-[0_25px_50px_-12px_rgba(0,0,0,0.45)] bg-gradient-to-br from-[#d97706] to-[#9a3412] flex items-center justify-center transition-transform duration-500 ease-in-out hover:scale-[1.03]"
+          >
+            <!-- Graceful fallback underneath image -->
+            <div
+              id="heroCoverFallback"
+              class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center text-white"
+            >
+              <span
+                class="text-xs uppercase tracking-widest text-white/75 font-bold mb-3"
+                >The Iroko Circle</span
+              >
+              <span
+                id="heroCoverFallbackTitle"
+                class="text-2xl font-black leading-tight mb-2"
+              ></span>
+              <span
+                id="heroCoverFallbackAuthor"
+                class="text-sm text-white/85"
+              ></span>
+            </div>
+            <img
+              id="heroCoverImg"
+              src="./douala.jpg"
+              alt="A Long Way from Douala Cover"
+              class="relative z-10 w-full h-full object-cover transition-opacity duration-300"
+            />
+          </div>
+          <div
+            id="heroTags"
+            class="flex flex-wrap gap-2 justify-center mt-4"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Review Questions Section -->
+    <section
+      class="py-12 md:py-16 px-4 sm:px-6 md:px-8 max-w-[1160px] mx-auto w-full"
+    >
+      <!-- Heading + Discreet Glossary & Poems Trigger -->
+      <div
+        class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 mb-7"
+      >
+        <h2 class="text-center text-3xl md:text-4xl text-white font-bold font-serif">
+          Review Questions
+        </h2>
+        <button
+          type="button"
+          id="openCompanionBtn"
+          class="inline-flex items-center gap-2 bg-white/12 hover:bg-white/22 text-white/95 border border-white/25 backdrop-blur-xl rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer shadow-sm"
+          aria-haspopup="dialog"
+          aria-controls="companionModal"
+        >
+          <svg
+            class="w-4 h-4 text-amber-300"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+            />
+          </svg>
+          Glossary &amp; Poems
+        </button>
+      </div>
+
+      <!-- Deck Switcher Pills -->
+      <div class="flex justify-center mb-8">
+        <div
+          id="deckSwitcher"
+          role="tablist"
+          aria-label="Question deck modes"
+          class="inline-flex flex-wrap justify-center gap-1.5 bg-black/35 backdrop-blur-xl border border-white/15 p-1.5 rounded-2xl sm:rounded-full max-w-full"
+        >
+          <button
+            type="button"
+            role="tab"
+            data-mode="live"
+            aria-selected="true"
+            class="deck-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer"
+          >
+            Live Session (14 Cards)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-mode="douala-bank"
+            aria-selected="false"
+            class="deck-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer"
+          >
+            Douala: Full Bank
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-mode="naming-bank"
+            aria-selected="false"
+            class="deck-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer"
+          >
+            The Naming: Full Bank
+          </button>
+        </div>
+      </div>
+
+      <!-- MODE 1: Live Session Carousel -->
+      <div id="panelLive" role="tabpanel" class="w-full">
+        <!-- 5-Block Pacing Bar -->
+        <nav
+          id="pacingBar"
+          aria-label="2-hour session pacing blocks"
+          class="flex flex-wrap items-center justify-center gap-2 mb-7 max-w-[960px] mx-auto"
+        ></nav>
+
+        <!-- Carousel Stage: Card + Prev/Next Controls -->
+        <div
+          class="max-w-[880px] mx-auto grid grid-cols-2 md:flex md:items-center md:justify-center gap-4 md:gap-6"
+        >
+          <!-- Previous Button -->
+          <button
+            type="button"
+            id="prevBtn"
+            aria-label="Previous question"
+            class="order-2 md:order-1 justify-self-start w-[52px] h-[52px] md:w-[58px] md:h-[58px] shrink-0 rounded-full bg-white border-none cursor-pointer flex items-center justify-center text-xl md:text-2xl transition-all duration-300 ease-in-out text-[#b45309] hover:scale-110 hover:bg-gradient-to-br hover:from-[#d97706] hover:to-[#b45309] hover:text-white active:scale-95 shadow-md disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:bg-white disabled:hover:text-[#b45309]"
+          >
+            ←
+          </button>
+
+          <!-- Active Live Slide Card Container -->
+          <div
+            id="liveCardMount"
+            class="order-1 md:order-2 col-span-2 w-full max-w-[680px] mx-auto min-w-0"
+          ></div>
+
+          <!-- Next Button -->
+          <button
+            type="button"
+            id="nextBtn"
+            aria-label="Next question"
+            class="order-3 md:order-3 justify-self-end w-[52px] h-[52px] md:w-[58px] md:h-[58px] shrink-0 rounded-full bg-white border-none cursor-pointer flex items-center justify-center text-xl md:text-2xl transition-all duration-300 ease-in-out text-[#b45309] hover:scale-110 hover:bg-gradient-to-br hover:from-[#d97706] hover:to-[#b45309] hover:text-white active:scale-95 shadow-md"
+          >
+            →
+          </button>
+        </div>
+
+        <!-- Live Progress Footer -->
+        <div class="text-center mt-6 space-y-1.5">
+          <div
+            id="progressIndicator"
+            class="text-white text-base sm:text-lg font-medium"
+          ></div>
+          <p class="hidden md:block text-white/55 text-xs">
+            Tip: Use ← and → arrow keys to move through the live deck.
+          </p>
+        </div>
+      </div>
+
+      <!-- MODE 2: Douala Full Bank -->
+      <div id="panelDoualaBank" role="tabpanel" class="hidden max-w-[860px] mx-auto w-full">
+        <!-- Secondary Toggle: By Level vs By Theme -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+          <div
+            role="tablist"
+            aria-label="Douala question bank organization"
+            class="inline-flex bg-white/10 backdrop-blur-xl border border-white/15 p-1 rounded-full gap-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              data-douala-view="byLevel"
+              aria-selected="true"
+              class="douala-subtab px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer"
+            >
+              By Level (1–4)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-douala-view="byTheme"
+              aria-selected="false"
+              class="douala-subtab px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer"
+            >
+              By Theme (1–9)
+            </button>
+          </div>
+        </div>
+
+        <div id="doualaBankMount" class="space-y-4"></div>
+      </div>
+
+      <!-- MODE 3: The Naming Full Bank -->
+      <div id="panelNamingBank" role="tabpanel" class="hidden max-w-[860px] mx-auto w-full">
+        <div id="namingBankMount" class="space-y-4"></div>
+      </div>
+
+      <!-- Error Fallback Container (hidden unless load fails) -->
+      <div
+        id="loadErrorBox"
+        class="hidden max-w-[600px] mx-auto bg-white/95 text-gray-900 rounded-2xl p-6 text-center shadow-xl"
+      >
+        <p class="font-bold text-lg mb-2">Unable to load review data</p>
+        <p class="text-sm text-gray-600">
+          Please serve this site over HTTP (for example with
+          <code class="bg-gray-100 px-1.5 py-0.5 rounded">npx serve .</code>) so
+          <code class="bg-gray-100 px-1.5 py-0.5 rounded"
+            >douala-x-the-naming-review.json</code
+          >
+          can be loaded.
+        </p>
+      </div>
+    </section>
+
+    <!-- Companion Guide Modal (Glossary & Anchor Poems) -->
+    <div
+      id="companionModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="companionModalTitle"
+      class="fixed inset-0 z-[100] hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm"
+    >
+      <div
+        id="companionModalPanel"
+        class="bg-white text-gray-900 rounded-3xl shadow-2xl w-full max-w-[780px] max-h-[86vh] flex flex-col overflow-hidden animate-soft-fade"
+      >
+        <!-- Modal Header -->
+        <div
+          class="flex items-start justify-between gap-4 px-5 sm:px-7 pt-5 sm:pt-6 pb-4 border-b border-gray-100"
+        >
+          <div>
+            <h3
+              id="companionModalTitle"
+              class="text-xl sm:text-2xl font-black text-gray-900"
+            >
+              Companion Guide
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+              Key poems from <em>The Naming</em> &amp; language glossary for both books
+            </p>
+          </div>
+          <button
+            type="button"
+            id="closeCompanionBtn"
+            aria-label="Close companion guide"
+            class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-gray-900 flex items-center justify-center text-xl leading-none transition-colors cursor-pointer shrink-0"
+          >
+            ×
+          </button>
+        </div>
+
+        <!-- Modal Tabs -->
+        <div
+          role="tablist"
+          aria-label="Companion guide sections"
+          class="flex gap-2 px-5 sm:px-7 py-3 bg-gray-50/80 border-b border-gray-100"
+        >
+          <button
+            type="button"
+            role="tab"
+            data-modal-tab="poems"
+            aria-selected="true"
+            class="modal-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer"
+          >
+            Anchor Poems
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-modal-tab="glossary"
+            aria-selected="false"
+            class="modal-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer"
+          >
+            Glossary
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div
+          id="companionModalBody"
+          class="p-5 sm:p-7 overflow-y-auto flex-1"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Minimal Footer matching /kind-of-madness/ -->
+    <footer class="bg-black/20 backdrop-blur-md p-8 mt-16 text-center">
+      <div
+        class="inline-flex items-center justify-center w-10 h-10 bg-white rounded-lg font-bold text-[#667eea] mb-4"
+      >
+        <img
+          class="w-10 h-10 bg-white rounded-lg inline-flex items-center justify-center font-bold text-[#667eea]"
+          src="../tibc_logo.png"
+          alt="The Iroko Circle Logo"
+        />
+      </div>
+      <p class="text-white/90 text-sm">
+        © 2026 The Iroko Circle. All rights reserved.
+      </p>
+    </footer>
+
+    <script src="./review.js"></script>
+  </body>
+</html>
